@@ -118,7 +118,7 @@ def logos(size="lg"):
 
 def people_html():
     return (f'<div class="person">{RP1[0]}<small>{RP1[1]} · KSNUAHS, Shivamogga</small></div>'
-            f'<div class="person">{RP2[0]}<small>KSNUAHS, Shivamogga</small></div>')
+            f'<div class="person">{RP2[0]}<small>{RP2[1]} · KSNUAHS, Shivamogga</small></div>')
 
 
 HEAD = '''<!DOCTYPE html>
@@ -131,7 +131,7 @@ HEAD = '''<!DOCTYPE html>
 FOOT = f'''<footer><div class="wrap">
 {logos("sm")}
 <p><b>{TOPIC}</b><br>{PROGRAMME} · {SESSION}</p>
-<p>Resource persons: <b>{RP1[0]}</b>, {RP1[1]}, {RP1[2]} · <b>{RP2[0]}</b>, KSNUAHS, Shivamogga</p>
+<p>Resource persons: <b>{RP1[0]}</b>, {RP1[1]}, {RP1[2]} · <b>{RP2[0]}</b>, {RP2[1]}, KSNUAHS, Shivamogga</p>
 <p class="small">Source code, notebooks and data: <a href="https://github.com/{REPO}">github.com/{REPO}</a> · R runs in the browser through webR, Python through Pyodide.</p>
 </div></footer>'''
 
@@ -156,7 +156,7 @@ def build_part(p, prev_p, next_p):
         + '<span class="grow"></span>' + (f'<a class="btn" href="{page_name(next_p)}">{next_p["tag"]}: {html.escape(next_p["short"])} →</a>' if next_p else '<a class="btn" href="index.html">Home →</a>') + "</div>"
     page = HEAD.format(title=f"{p['tag']} · {p['title']} | AIMLAR regression", css=CSS) + f'''
 <body class="show-r" data-part="{p['key']}" data-files="{",".join(DATA_FILES)}" data-rpkgs="{",".join(p['rpkgs'])}">
-<nav id="side"><div class="brand"><img src="assets/uahs_logo.png" alt=""><b>Regression Models<br><span>AIMLAR · Day 6</span></b></div>
+<nav id="side"><div class="brand"><img src="assets/uahs_logo.png" alt=""><b>Regression Models<br><span>AIMLAR · Day 4</span></b></div>
 {nav_html(p, toc)}</nav>
 <main>
 <header class="hero small"><div class="wrap">
@@ -224,9 +224,9 @@ def build_home():
             ("farm_adoption.csv", "technology adoption and area, 500 households (hypothetical)", "B, D"),
             ("ordinal_regression.csv", "adoption intensity of 84 farmers (hypothetical)", "D"),
             ("panel_data.csv", "net farm income, 12 states × 10 years (hypothetical)", "D")])
-    page = HEAD.format(title="Linear and Multiple Regression Models · AIMLAR Day 6", css=CSS) + f'''
+    page = HEAD.format(title="Linear and Multiple Regression Models · AIMLAR Day 4", css=CSS) + f'''
 <body class="home">
-<nav id="side"><div class="brand"><img src="assets/uahs_logo.png" alt=""><b>Regression Models<br><span>AIMLAR · Day 6</span></b></div>
+<nav id="side"><div class="brand"><img src="assets/uahs_logo.png" alt=""><b>Regression Models<br><span>AIMLAR · Day 4</span></b></div>
 {nav_html(None, [])}
 <a href="#assumptions" class="sub">The ten OLS assumptions</a><a href="#types" class="sub">Types of regression</a>
 <a href="#data" class="sub">Data</a><a href="#refs" class="sub">References</a></nav>

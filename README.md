@@ -3,8 +3,8 @@
 **ICAR Winter School "Applications of Artificial Intelligence & Machine Learning in Agricultural Research" (AIMLAR)**
 Department of Agricultural Statistics, Applied Mathematics & Computer Science, College of Agriculture, UAS, GKVK, Bengaluru · 2–22 December 2026
 
-**Session:** Day 6 · Monday 7 December 2026 · 14:00–17:30
-**Resource persons:** Dr. Kiran Kumar R Patil, Assistant Professor (Agricultural Economics), and Ms. Meghana. Both are from Keladi Shivappa Nayaka University of Agricultural and Horticultural Sciences (KSNUAHS), Shivamogga.
+**Session:** Day 4 · Saturday 5 December 2026
+**Resource persons:** Dr. Kiran Kumar R Patil, Assistant Professor (Agricultural Economics), and Ms. Meghana, Economist. Both are from Keladi Shivappa Nayaka University of Agricultural and Horticultural Sciences (KSNUAHS), Shivamogga.
 
 ## 👉 Course page: https://avinashgopa.github.io/aimlar-regression-models/
 

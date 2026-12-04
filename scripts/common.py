@@ -7,11 +7,11 @@ PART_ORDER = ["0", "A", "B", "C", "D"]
 
 PROGRAMME = ("ICAR Winter School on “Applications of Artificial Intelligence & Machine Learning in Agricultural "
              "Research” (AIMLAR) · Dept. of Agricultural Statistics, AM & CS, College of Agriculture, UAS Bangalore")
-SESSION = "Day 6 · Monday, 7 December 2026 · 14:00–17:30"
+SESSION = "Day 4 · Saturday, 5 December 2026"
 TOPIC = "Linear and Multiple Regression Models for Agricultural Prediction and Forecasting"
 RP1 = ("Dr. Kiran Kumar R Patil", "Assistant Professor, Agricultural Economics",
        "Keladi Shivappa Nayaka University of Agricultural and Horticultural Sciences (KSNUAHS), Shivamogga")
-RP2 = ("Ms. Meghana", "", "KSNUAHS, Shivamogga")
+RP2 = ("Ms. Meghana", "Economist", "KSNUAHS, Shivamogga")
 
 
 def header_md(part, lang):
@@ -26,7 +26,7 @@ def header_md(part, lang):
 **{TOPIC}**
 {PROGRAMME} · {SESSION}
 
-**Resource persons:** {RP1[0]}, {RP1[1]}, KSNUAHS, Shivamogga · {RP2[0]}, KSNUAHS, Shivamogga
+**Resource persons:** {RP1[0]}, {RP1[1]}, KSNUAHS, Shivamogga · {RP2[0]}, {RP2[1]}, KSNUAHS, Shivamogga
 
 This is the **{lang}** notebook. The same steps in **{other}**: [open in Colab]({COLAB}{sub_other}/{part['slug']}_{other}.ipynb). Course web page, where every cell also runs in the browser: {PAGES}
 
