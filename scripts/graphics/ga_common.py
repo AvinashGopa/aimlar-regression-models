@@ -18,8 +18,7 @@ OKGREEN = "#2E7D4F"
 FONT = '"Helvetica Neue", Helvetica, Arial, sans-serif'
 
 FOOTER = ("Linear and Multiple Regression Models for Agricultural Prediction and Forecasting · ICAR AIMLAR Winter School, "
-          "UAS Bangalore · Resource persons: Dr. Kiran Kumar R Patil &amp; Ms. Meghana (KSNUAHS, Shivamogga) ·<br>"
-          "Graphic: Avyagraha Research and Analytics LLP, www.aviqlabs.com")
+          "UAS Bangalore · Graphic: Avyagraha Research and Analytics LLP, www.aviqlabs.com")
 
 
 def p(v):
@@ -58,7 +57,7 @@ BASE_CSS = f"""
 html, body {{ background: #fff; }}
 body {{ font-family: {FONT}; color: {INK}; -webkit-font-smoothing: antialiased; }}
 #page {{ background: #fff; position: relative; padding: 30px 40px 22px 40px; }}
-.head {{ display: flex; align-items: flex-start; justify-content: space-between; border-bottom: 2px solid {GREEN}; padding-bottom: 14px; margin-bottom: 20px; }}
+.head {{ display: flex; align-items: flex-start; justify-content: space-between; border-bottom: 2px solid {GREEN}; padding-bottom: 11px; margin-bottom: 14px; }}
 .over {{ font-size: 15px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: {GOLD}; margin-bottom: 6px; }}
 h1 {{ font-size: 33px; line-height: 1.12; font-weight: 700; color: {GREEN}; }}
 .sub {{ font-size: 17px; color: {GREY}; margin-top: 6px; }}
@@ -74,7 +73,7 @@ b {{ font-weight: 700; }}
 .bad {{ color: {RED}; font-weight: 700; }}
 .na {{ color: {GREY}; font-weight: 600; }}
 .blue {{ color: {BLUE}; }}
-.foot {{ margin-top: 16px; padding-top: 9px; border-top: 1px solid {LGREY}; font-size: 13px; color: {GREY}; line-height: 1.45; }}
+.foot {{ margin-top: 10px; padding-top: 8px; border-top: 1px solid {LGREY}; font-size: 13px; color: {GREY}; line-height: 1.45; }}
 table {{ border-collapse: collapse; width: 100%; }}
 .arrow {{ display: flex; align-items: center; justify-content: center; }}
 """
@@ -86,32 +85,49 @@ ARROW_D = (f'<svg width="40" height="26" viewBox="0 0 40 26"><path d="M20 1 V16"
 
 
 def page(title_over, title, sub, body, width, css="", logo="avyagraha_logo_blue.png"):
+    """Fixed 16:9 canvas: width x width*9/16 CSS px; the body fills the space between header and footer."""
+    height = round(width * 9 / 16)
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>{title}</title>
 <style>{BASE_CSS}
-#page {{ width: {width}px; }}
+#page {{ width: {width}px; height: {height}px; display: flex; flex-direction: column; overflow: hidden; }}
+#content {{ flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; }}
+.foot {{ flex: 0 0 auto; }}
 {css}</style></head><body><div id="page">
 <div class="head"><div><div class="over">{title_over}</div><h1>{title}</h1><div class="sub">{sub}</div></div>
 <img class="logo" src="{(OUT / logo).as_uri()}" alt="Avyagraha"></div>
+<div id="content">
 {body}
+</div>
 <div class="foot">{FOOTER}</div>
 </div></body></html>"""
 
 
-def render(html, name, scale=3):
+def render(html, name, out_width=4800):
+    """Render #page to a 16:9 PNG out_width px wide; fail loudly if the content overflows the canvas."""
     from playwright.sync_api import sync_playwright
     src = BUILD / (name + ".html")
     src.write_text(html, encoding="utf-8")
     out = OUT / (name + ".png")
     with sync_playwright() as pw:
         br = pw.chromium.launch(channel="chrome", headless=True)
-        pg = br.new_page(viewport={"width": 1800, "height": 1000}, device_scale_factor=scale)
+        probe = br.new_page(viewport={"width": 2700, "height": 1700})
+        probe.goto(src.as_uri()); probe.wait_for_load_state("networkidle"); probe.evaluate("document.fonts.ready")
+        w = probe.evaluate("document.getElementById('page').offsetWidth")
+        probe.close()
+        pg = br.new_page(viewport={"width": 2700, "height": 1700}, device_scale_factor=out_width / w)
         pg.goto(src.as_uri())
         pg.wait_for_load_state("networkidle")
         pg.evaluate("document.fonts.ready")
-        pg.wait_for_timeout(300)
+        pg.wait_for_timeout(400)
+        m = pg.evaluate("""() => { const c = document.getElementById('content');
+            const kids = [...c.children]; const used = kids.reduce((a, k) => a + k.getBoundingClientRect().height, 0);
+            return {client: c.clientHeight, scroll: c.scrollHeight, used: used}; }""")
         el = pg.query_selector("#page")
         bb = el.bounding_box()
         el.screenshot(path=str(out))
         br.close()
-    print(f"{out.name}: CSS {bb['width']:.0f}x{bb['height']:.0f}")
+    slack = m["client"] - m["used"]
+    print(f"{out.name}: CSS {bb['width']:.0f}x{bb['height']:.0f}  content {m['client']}px, children use {m['used']:.0f}px, slack {slack:.0f}px")
+    if m["scroll"] > m["client"] + 1 or slack < 0:
+        print(f"  !! OVERFLOW by {max(m['scroll'] - m['client'], -slack):.0f}px")
     return out

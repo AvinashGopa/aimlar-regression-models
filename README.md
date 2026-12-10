@@ -23,7 +23,7 @@ Each step on the course page shows the session's **R** code next to the same ste
 The notebooks read their data from this repository, so Colab needs no upload.
 
 **Also on the course page:**
-- **Graphical abstracts** for simple linear, multiple linear and logistic regression, and a **one-page roadmap** of every model, assumption, test, decision rule and remedy. These are print-quality PNGs in `docs/assets/ga/`, made with `scripts/graphics/`.
+- **Graphical abstracts** for simple linear, multiple linear and logistic regression, and a **one-page roadmap** of every model, assumption, test, decision rule and remedy. These are 16:9 PNGs (4800 × 2700 px, slide- and print-ready) in `docs/assets/ga/`, made with `scripts/graphics/` (`make_all.py` rebuilds all four and prints a warning if any content overflows the 16:9 canvas).
 - A **quiz** (`quiz.html`): 41 multiple-choice questions on Parts 0–E with instant feedback, about half of them on the actual results of the practicals.
 
 ## Data (`data/`)

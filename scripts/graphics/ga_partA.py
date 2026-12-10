@@ -13,7 +13,7 @@ assert abs(m.params["inc"] - F_["A_b2"]) < 1e-9 and abs(m.rsquared - F_["A_r2"])
 mpl_style()
 g = pd.DataFrame({"inc": np.linspace(slr.inc.min() - 5, slr.inc.max() + 5, 200)})
 fr = m.get_prediction(g).summary_frame(alpha=0.05)
-fig, ax = plt.subplots(figsize=(4.6, 4.9))
+fig, ax = plt.subplots(figsize=(4.6, 4.6))
 ax.fill_between(g.inc, fr.obs_ci_lower, fr.obs_ci_upper, color=BLUE, alpha=0.08, lw=0)
 ax.plot(g.inc, fr.obs_ci_lower, color=BLUE, lw=1.1, ls=(0, (4, 3)))
 ax.plot(g.inc, fr.obs_ci_upper, color=BLUE, lw=1.1, ls=(0, (4, 3)), label="95% prediction interval")
@@ -53,6 +53,7 @@ for r in rows:
 table = "<table class='sc'><thead><tr><th>#</th><th>Assumption · test</th><th>Result</th><th>Verdict</th></tr></thead><tbody>" + "".join(trs) + "</tbody></table>"
 
 css = f"""
+#content > * {{ zoom: 1.16; }}
 .main {{ display: grid; grid-template-columns: 430px 34px 448px 34px 1fr; align-items: stretch; }}
 .eq {{ font-size: 24px; font-weight: 700; color: {GREEN}; margin: 4px 0 10px; letter-spacing: .01em; }}
 .kv {{ width: 100%; }}
@@ -114,5 +115,5 @@ body = f"""
 html = page("ICAR AIMLAR Winter School · Part A · Graphical abstract",
             "Simple linear regression: does income predict household consumption?",
             "Ordinary least squares on 30 households, read number by number, then every classical assumption tested",
-            body, 1600, css)
+            body, 1920, css)
 render(html, "GA_PartA_Simple_Linear_Regression")

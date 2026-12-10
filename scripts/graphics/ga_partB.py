@@ -95,6 +95,7 @@ score = ("<table class='sc'><thead><tr><th>#</th><th>Assumption · test</th><th>
          + "".join(trs) + "</tbody></table>")
 
 css = f"""
+#content > * {{ zoom: 1.0; }}
 .main {{ display: grid; grid-template-columns: 430px 34px 410px 34px 1fr; align-items: stretch; }}
 .q {{ font-size: 16px; line-height: 1.38; margin-bottom: 6px; }}
 .eq {{ font-size: 21px; font-weight: 700; color: {GREEN}; margin: 2px 0 8px; }}
@@ -179,5 +180,5 @@ body = f"""
 html = page("ICAR AIMLAR Winter School · Part B · Graphical abstract",
             "Multiple linear regression: which indicators forecast annual sales?",
             "Matrix OLS, partial F, multicollinearity diagnosis, AIC selection, leave-one-out validation and dummy variables",
-            body, 1600, css)
+            body, 1920, css)
 render(html, "GA_PartB_Multiple_Linear_Regression")

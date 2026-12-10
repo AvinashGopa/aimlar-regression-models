@@ -36,7 +36,7 @@ assert abs(auc - F_["E_auc"]) < 1e-4, auc
 # ---------- plots ----------
 mpl_style()
 CLOG = GREEN
-fig, ax = plt.subplots(figsize=(4.5, 3.35))
+fig, ax = plt.subplots(figsize=(5.0, 3.05))
 dose = 10 ** bt.log10_dose
 gx = np.linspace(bt.log10_dose.min() - 0.01, bt.log10_dose.max() + 0.01, 300)
 Xg = sm.add_constant(pd.Series(gx, name="log10_dose"))
@@ -60,7 +60,7 @@ fig.tight_layout(pad=0.3)
 beetle_svg = svg(fig)
 
 # (b1) linear probability model
-fig, ax = plt.subplots(figsize=(3.25, 2.6))
+fig, ax = plt.subplots(figsize=(4.1, 2.35))
 bins = np.arange(-0.6, 1.9, 0.05)
 cnt, edges = np.histogram(lpm, bins)
 cols = [RED if (e1 <= 0 or e0 >= 1) else "#9AA5A0" for e0, e1 in zip(edges[:-1], edges[1:])]
@@ -77,7 +77,7 @@ fig.tight_layout(pad=0.3)
 lpm_svg = svg(fig)
 
 # (b2) odds ratios
-fig, ax = plt.subplots(figsize=(3.25, 2.6))
+fig, ax = plt.subplots(figsize=(4.1, 2.35))
 rows = [("Area\n+1,000 px", "area"), ("Eccentricity\n+0.01", "ecc")]
 for i, (lab, k) in enumerate(rows):
     yv = 1 - i
@@ -100,7 +100,7 @@ fig.tight_layout(pad=0.3)
 or_svg = svg(fig)
 
 # (b3) ROC
-fig, ax = plt.subplots(figsize=(3.0, 2.6))
+fig, ax = plt.subplots(figsize=(4.1, 2.35))
 ax.plot([0, 1], [0, 1], color="#9AA5A0", lw=1, ls=(0, (4, 3)))
 ax.fill_between(fpr, tpr, color=GREEN, alpha=0.10, lw=0)
 ax.plot(fpr, tpr, color=GREEN, lw=2.2)
@@ -143,8 +143,8 @@ linktab = "".join(
     for k, nm in (("l", "logit"), ("p", "probit"), ("c", "cloglog")))
 
 css = f"""
-.main {{ display: grid; grid-template-columns: 1fr 22px 500px; align-items: stretch; }}
-.left {{ display: grid; grid-template-rows: auto auto; gap: 16px; }}
+.main {{ display: grid; grid-template-columns: 1fr 22px 560px; align-items: stretch; }}
+.left {{ display: grid; grid-template-rows: auto auto; gap: 12px; }}
 .case1 {{ display: grid; grid-template-columns: 440px 1fr; gap: 20px; align-items: start; }}
 .q {{ font-size: 15.5px; line-height: 1.36; margin-bottom: 6px; }}
 .lt th {{ text-align: right; font-size: 13px; color: {GREY}; font-weight: 600; border-bottom: 1.5px solid {GREEN}; padding: 2px 5px 4px; line-height: 1.2; }}
@@ -158,12 +158,12 @@ ul.pts li {{ font-size: 14.5px; line-height: 1.38; margin-bottom: 3px; }}
 .trio .cap {{ font-size: 13.5px; line-height: 1.32; color: {INK}; margin-top: 3px; }}
 .strip {{ margin-top: 10px; padding: 8px 12px; background: #F4F6F5; font-size: 14.5px; line-height: 1.45; }}
 .sc th {{ text-align: left; font-size: 13px; color: {GREY}; font-weight: 600; border-bottom: 1.5px solid {GREEN}; padding: 3px 5px 5px; }}
-.sc td {{ font-size: 14px; padding: 5px 5px; border-bottom: 1px solid #ECEFED; vertical-align: top; line-height: 1.25; }}
+.sc td {{ font-size: 14px; padding: 4px 5px; border-bottom: 1px solid #ECEFED; vertical-align: top; line-height: 1.25; }}
 .sc td.n {{ color: {GREY}; font-weight: 700; width: 24px; }}
 .sc .t {{ font-size: 12.8px; color: {BLUE}; margin-top: 1px; }}
 .sc td.res {{ font-size: 13.2px; width: 178px; }}
 .sc td.v {{ width: 84px; white-space: nowrap; }}
-.take {{ margin-top: 16px; border-color: {GREEN}; border-width: 1.6px; display: flex; gap: 16px; align-items: baseline; }}
+.take {{ margin-top: 12px; padding-top: 10px; padding-bottom: 10px; border-color: {GREEN}; border-width: 1.6px; display: flex; gap: 16px; align-items: baseline; }}
 .take p {{ font-size: 16px; line-height: 1.45; }}
 """
 
@@ -209,5 +209,5 @@ body = f"""
 html = page("ICAR AIMLAR Winter School · Part E · Graphical abstract",
             "Logistic regression: two real case studies, every test and assumption",
             "Dose–mortality with LD50 and link choice; grain classification with odds ratios, diagnostics, ROC and cross-validation",
-            body, 1600, css)
+            body, 1920, css)
 render(html, "GA_PartE_Logistic_Regression")
