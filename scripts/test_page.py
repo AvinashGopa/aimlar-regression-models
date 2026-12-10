@@ -12,7 +12,7 @@ SHOTS = ROOT / "results" / "screenshots"
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--parts", default="0ABCD"); ap.add_argument("--langs", default="r,py"); ap.add_argument("--shots", action="store_true")
+    ap.add_argument("--parts", default="0ABCDE"); ap.add_argument("--langs", default="r,py"); ap.add_argument("--shots", action="store_true")
     a = ap.parse_args()
     server = subprocess.Popen([sys.executable, "-m", "http.server", "8766", "-d", str(ROOT / "docs")], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(1.5)

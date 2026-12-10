@@ -4,6 +4,8 @@
 <link rel="icon" href="assets/uahs_logo.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
 <style>
+figure.ga{margin:18px 0;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}figure.ga img{width:100%;display:block;border-radius:6px}
+figure.ga figcaption{font-size:13.5px;color:var(--grey);margin-top:6px}.ga-grid{display:grid;grid-template-columns:1fr;gap:6px}
 :root{--deep:#173F35;--deep2:#1F5546;--green:#2E7D32;--earth:#7A4A2A;--sky:#2479B5;--gold:#D9A520;--gold2:#F2CF63;
 --red:#B3412E;--cream:#F8F6EE;--grey:#5E6B66;--line:#E0DCCB;--code:#FAF9F4;--ink:#1D2A25;--side:285px;--rblue:#276DC3;--pyblue:#3776AB;--pyyel:#FFD43B}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:60px}
@@ -131,8 +133,11 @@ footer .logos{margin-bottom:6px}footer p.small{font-size:12.5px}
 <a href="partB.html" class="nbh"><b>Part B</b> · Multiple linear regression</a>
 <a href="partC.html" class="nbh"><b>Part C</b> · Heteroscedasticity, multicollinearity, autocorrelation</a>
 <a href="partD.html" class="nbh"><b>Part D</b> · Quantile, logit, probit, tobit, ordinal, panel</a>
+<a href="partE.html" class="nbh"><b>Part E</b> · Logistic regression: case studies</a>
+<a href="index.html#ga" class="nbh"><b>Graphics</b> · graphical abstracts and roadmap</a>
+<a href="quiz.html" class="nbh"><b>Quiz</b> · test yourself on Parts 0–E</a>
 <a href="#assumptions" class="sub">The ten OLS assumptions</a><a href="#types" class="sub">Types of regression</a>
-<a href="#data" class="sub">Data</a><a href="#refs" class="sub">References</a></nav>
+<a href="#ga" class="sub">Graphical abstracts and roadmap</a><a href="#data" class="sub">Data</a><a href="#refs" class="sub">References</a></nav>
 <main>
 <header class="hero"><div class="wrap">
 <div class="logos lg"><img src="assets/uahs_logo.png" alt="KSNUAHS Shivamogga" class="uahs"><img src="assets/uas_logo.png" alt="UAS Bangalore" class="round"><img src="assets/icar_logo.png" alt="ICAR" class="icar"></div>
@@ -141,15 +146,15 @@ footer .logos{margin-bottom:6px}footer p.small{font-size:12.5px}
 <p>From checking normality to simple and multiple regression, every assumption tested and interpreted, problems diagnosed and remedied, and the wider family of regression models. Every step is in <b>R</b> and <b>Python</b>, runnable in your browser or in Google Colab.</p>
 <div class="people"><div class="person">Dr. Kiran Kumar R Patil<small>Assistant Professor, Agricultural Economics · KSNUAHS, Shivamogga</small></div><div class="person">Ms. Meghana<small>Economist · KSNUAHS, Shivamogga</small></div></div>
 <p class="prog">ICAR Winter School on “Applications of Artificial Intelligence & Machine Learning in Agricultural Research” (AIMLAR) · Dept. of Agricultural Statistics, AM & CS, College of Agriculture, UAS Bangalore</p>
-<div class="cta"><a class="btn" href="part0.html">Start with Part 0 →</a><a class="btn ghost" href="https://github.com/AvinashGopa/aimlar-regression-models">Repository</a></div>
+<div class="cta"><a class="btn" href="part0.html">Start with Part 0 →</a><a class="btn ghost" href="quiz.html">Take the quiz</a><a class="btn ghost" href="#ga">Graphical abstracts</a><a class="btn ghost" href="https://github.com/AvinashGopa/aimlar-regression-models">Repository</a></div>
 </div></header>
 <div class="wrap">
 <div class="glance">
-<div class="stat-tile"><div class="num">5</div><div class="lbl">parts: normality → simple → multiple → problems → other models</div></div>
+<div class="stat-tile"><div class="num">6</div><div class="lbl">parts: normality → simple → multiple → problems → other models → logistic in depth</div></div>
 <div class="stat-tile"><div class="num">10</div><div class="lbl">OLS assumptions, each tested with an interpretation</div></div>
 <div class="stat-tile"><div class="num">R + Python</div><div class="lbl">every step in both languages, runnable in the browser and in Colab</div></div>
 </div>
-<section class="part" id="parts"><div class="part-head"><span class="tag">The course</span><h1>Five parts</h1></div>
+<section class="part" id="parts"><div class="part-head"><span class="tag">The course</span><h1>Six parts</h1></div>
 <div class="pgrid"><div class="pcard"><div class="ptag">Part 0</div><h3><a href="part0.html">Checking normality before regression</a></h3>
 <p>what &quot;normally distributed&quot; means, why it matters for t, F and regression tests, how to <em>see</em> normality with five graphs, and how to <em>test</em> it with six formal tests, each with its hypotheses and an interpretation of the result.</p>
 
@@ -182,7 +187,20 @@ footer .logos{margin-bottom:6px}footer p.small{font-size:12.5px}
 
 <div class="pbtns"><a class="btn" href="partD.html">Open the page →</a>
 <a class="btn colab" href="https://colab.research.google.com/github/AvinashGopa/aimlar-regression-models/blob/main/notebooks/python/PartD_Other_Regression_Types_Python.ipynb" target="_blank" rel="noopener">Python · Colab</a>
-<a class="btn colab r" href="https://colab.research.google.com/github/AvinashGopa/aimlar-regression-models/blob/main/notebooks/R/PartD_Other_Regression_Types_R.ipynb" target="_blank" rel="noopener">R · Colab</a></div></div></div></section>
+<a class="btn colab r" href="https://colab.research.google.com/github/AvinashGopa/aimlar-regression-models/blob/main/notebooks/R/PartD_Other_Regression_Types_R.ipynb" target="_blank" rel="noopener">R · Colab</a></div></div><div class="pcard"><div class="ptag">Part E</div><h3><a href="partE.html">Logistic regression in depth: two real case studies, every test and assumption</a></h3>
+<p>how to analyse a <strong>yes/no (0/1) outcome</strong> properly, from the first plot to a decision.</p>
+<ul>
+<li>why ordinary least squares fails for a 0/1 outcome, and what the logistic model does instead;</li>
+<li>odds, log-odds and <strong>odds ratios</strong>, and how to read every line of <code>summary(glm)</code>;</li>
+<li>grouped (binomial) data: dose–mortality, <strong>LD50/LD90</strong> with confidence limits, and choosing the <strong>link function</strong> (logit, probit, complementary log-log);</li>
+<li>individual (0/1) data: every assumption of logistic regression tested (linearity of the logit with <strong>Box–Tidwell</strong>, multicollinearity with <strong>VIF</strong>, influential points with <strong>Cook's distance</strong>, events per variable, separation);</li>
+<li>goodness of fit (<strong>deviance, Pearson χ², Hosmer–Lemeshow</strong>, pseudo-R²) and predictive accuracy (classification table, sensitivity, specificity, <strong>ROC/AUC</strong>, Youden cut-off, Brier score, 10-fold cross-validation);</li>
+<li>marginal effects, predictions for new cases, and how to report the model.</li>
+</ul>
+
+<div class="pbtns"><a class="btn" href="partE.html">Open the page →</a>
+<a class="btn colab" href="https://colab.research.google.com/github/AvinashGopa/aimlar-regression-models/blob/main/notebooks/python/PartE_Logistic_Regression_Python.ipynb" target="_blank" rel="noopener">Python · Colab</a>
+<a class="btn colab r" href="https://colab.research.google.com/github/AvinashGopa/aimlar-regression-models/blob/main/notebooks/R/PartE_Logistic_Regression_R.ipynb" target="_blank" rel="noopener">R · Colab</a></div></div></div></section>
 
 <section class="part" id="flow"><div class="part-head"><span class="tag">Workflow</span><h1>How a regression analysis runs</h1></div>
 <div class="flow">
@@ -217,16 +235,21 @@ footer .logos{margin-bottom:6px}footer p.small{font-size:12.5px}
 <tr><td>04 Quantile</td><td><code>quantreg::rq(y ~ x, tau)</code></td><td><code>smf.quantreg().fit(q)</code></td><td>D</td></tr>
 <tr><td>05 Dummy variable</td><td><code>lm(y ~ D * x)</code></td><td><code>smf.ols("y ~ D * x")</code></td><td>B</td></tr>
 <tr><td>censored</td><td>06 Tobit</td><td><code>AER::tobit(y ~ x, left = 0)</code></td><td>ML (<code>GenericLikelihoodModel</code>)</td><td>D</td></tr>
-<tr><td rowspan="3">nominal</td><td>07 Binary logit</td><td><code>glm(family = binomial("logit"))</code></td><td><code>smf.logit</code></td><td>D</td></tr>
-<tr><td>08 Binary probit</td><td><code>glm(family = binomial("probit"))</code></td><td><code>smf.probit</code></td><td>D</td></tr>
+<tr><td rowspan="3">nominal</td><td>07 Binary logit</td><td><code>glm(family = binomial("logit"))</code></td><td><code>smf.logit</code></td><td>D, E</td></tr>
+<tr><td>08 Binary probit</td><td><code>glm(family = binomial("probit"))</code></td><td><code>smf.probit</code></td><td>D, E</td></tr>
 <tr><td>09 Multinomial logit</td><td><code>nnet::multinom</code></td><td><code>sm.MNLogit</code></td><td>D</td></tr>
 <tr><td>ordinal</td><td>10 Ordinal logistic</td><td><code>MASS::polr</code></td><td><code>OrderedModel</code></td><td>D</td></tr>
 <tr><td>units × time</td><td>11 Panel data</td><td><code>plm(model = "within" / "random")</code></td><td>LSDV + GLS by hand</td><td>D</td></tr>
 </tbody></table></section>
 
+<section class="part" id="ga"><div class="part-head"><span class="tag">At a glance</span><h1>Graphical abstracts and the one-page roadmap</h1></div>
+<p>The roadmap puts the whole day on one page: how to choose the model from the type of Y, and every assumption with its test, the decision rule and the remedy. The three graphical abstracts summarise simple linear, multiple linear and logistic regression with the real results of the practicals. Click a picture for the full-size PNG (print quality), or download it.</p>
+<figure class="ga wide"><a href="assets/ga/Regression_Roadmap_All_Tests_and_Assumptions.png" target="_blank" rel="noopener"><img src="assets/ga/Regression_Roadmap_All_Tests_and_Assumptions.png" alt="One-page roadmap: every model, test and assumption" loading="lazy"></a><figcaption>One-page roadmap: every model, test and assumption · <a href="assets/ga/Regression_Roadmap_All_Tests_and_Assumptions.png" target="_blank" rel="noopener">open full size</a> · <a href="assets/ga/Regression_Roadmap_All_Tests_and_Assumptions.png" download>download PNG</a></figcaption></figure>
+<div class="ga-grid"><figure class="ga"><a href="assets/ga/GA_PartA_Simple_Linear_Regression.png" target="_blank" rel="noopener"><img src="assets/ga/GA_PartA_Simple_Linear_Regression.png" alt="Graphical abstract · Simple linear regression" loading="lazy"></a><figcaption>Graphical abstract · Simple linear regression · <a href="assets/ga/GA_PartA_Simple_Linear_Regression.png" target="_blank" rel="noopener">open full size</a> · <a href="assets/ga/GA_PartA_Simple_Linear_Regression.png" download>download PNG</a></figcaption></figure><figure class="ga"><a href="assets/ga/GA_PartB_Multiple_Linear_Regression.png" target="_blank" rel="noopener"><img src="assets/ga/GA_PartB_Multiple_Linear_Regression.png" alt="Graphical abstract · Multiple linear regression" loading="lazy"></a><figcaption>Graphical abstract · Multiple linear regression · <a href="assets/ga/GA_PartB_Multiple_Linear_Regression.png" target="_blank" rel="noopener">open full size</a> · <a href="assets/ga/GA_PartB_Multiple_Linear_Regression.png" download>download PNG</a></figcaption></figure><figure class="ga"><a href="assets/ga/GA_PartE_Logistic_Regression.png" target="_blank" rel="noopener"><img src="assets/ga/GA_PartE_Logistic_Regression.png" alt="Graphical abstract · Logistic regression" loading="lazy"></a><figcaption>Graphical abstract · Logistic regression · <a href="assets/ga/GA_PartE_Logistic_Regression.png" target="_blank" rel="noopener">open full size</a> · <a href="assets/ga/GA_PartE_Logistic_Regression.png" download>download PNG</a></figcaption></figure></div>
+<p><a class="btn" href="quiz.html">Test yourself: the quiz →</a></p></section>
 <section class="part" id="data"><div class="part-head"><span class="tag">Data</span><h1>Datasets</h1></div>
-<p>All datasets were supplied by the resource persons as Excel workbooks. They are converted to CSV here, and the original workbooks are kept in <a href="https://github.com/AvinashGopa/aimlar-regression-models/tree/main/data/excel">data/excel</a>. The notebooks read them straight from the repository, so nothing needs to be uploaded to Colab.</p>
-<table class="wide"><thead><tr><th>File</th><th>Contents</th><th>Part</th></tr></thead><tbody><tr><td><a href="data/normality_test.csv" download>normality_test.csv</a></td><td>30 plant dry weights (g), 3 groups</td><td>0</td></tr><tr><td><a href="data/simple_linear_regression.csv" download>simple_linear_regression.csv</a></td><td>consumption expenditure and income, 30 households</td><td>A</td></tr><tr><td><a href="data/multiple_linear_regression.csv" download>multiple_linear_regression.csv</a></td><td>annual sales and 5 economic indicators, 16 years</td><td>B</td></tr><tr><td><a href="data/standardised_regression.csv" download>standardised_regression.csv</a></td><td>crop yield and 5 inputs, 20 farms</td><td>B</td></tr><tr><td><a href="data/dummy_intercept.csv / dummy_slope.csv" download>dummy_intercept.csv / dummy_slope.csv</a></td><td>gross returns, water used, group dummy, 20 farms</td><td>B</td></tr><tr><td><a href="data/heteroscedasticity_test.csv" download>heteroscedasticity_test.csv</a></td><td>gross returns per farm and water used, 50 farms</td><td>C, D</td></tr><tr><td><a href="data/multicollinearity_data.csv" download>multicollinearity_data.csv</a></td><td>output, labour, capital: 32 US states (Gujarati & Porter, Ex. 7.3)</td><td>C</td></tr><tr><td><a href="data/autocorrelation_data.csv" download>autocorrelation_data.csv</a></td><td>US savings and income, 1970–2005</td><td>A, C</td></tr><tr><td><a href="data/farm_adoption.csv" download>farm_adoption.csv</a></td><td>technology adoption and area, 500 households (hypothetical)</td><td>B, D</td></tr><tr><td><a href="data/ordinal_regression.csv" download>ordinal_regression.csv</a></td><td>adoption intensity of 84 farmers (hypothetical)</td><td>D</td></tr><tr><td><a href="data/panel_data.csv" download>panel_data.csv</a></td><td>net farm income, 12 states × 10 years (hypothetical)</td><td>D</td></tr></tbody></table></section>
+<p>The datasets of Parts 0–D were supplied by the resource persons as Excel workbooks; the two Part E datasets are published, public data. They are converted to CSV here, and the original workbooks are kept in <a href="https://github.com/AvinashGopa/aimlar-regression-models/tree/main/data/excel">data/excel</a>. The notebooks read them straight from the repository, so nothing needs to be uploaded to Colab.</p>
+<table class="wide"><thead><tr><th>File</th><th>Contents</th><th>Part</th></tr></thead><tbody><tr><td><a href="data/normality_test.csv" download>normality_test.csv</a></td><td>30 plant dry weights (g), 3 groups</td><td>0</td></tr><tr><td><a href="data/simple_linear_regression.csv" download>simple_linear_regression.csv</a></td><td>consumption expenditure and income, 30 households</td><td>A</td></tr><tr><td><a href="data/multiple_linear_regression.csv" download>multiple_linear_regression.csv</a></td><td>annual sales and 5 economic indicators, 16 years</td><td>B</td></tr><tr><td><a href="data/standardised_regression.csv" download>standardised_regression.csv</a></td><td>crop yield and 5 inputs, 20 farms</td><td>B</td></tr><tr><td><a href="data/dummy_intercept.csv / dummy_slope.csv" download>dummy_intercept.csv / dummy_slope.csv</a></td><td>gross returns, water used, group dummy, 20 farms</td><td>B</td></tr><tr><td><a href="data/heteroscedasticity_test.csv" download>heteroscedasticity_test.csv</a></td><td>gross returns per farm and water used, 50 farms</td><td>C, D</td></tr><tr><td><a href="data/multicollinearity_data.csv" download>multicollinearity_data.csv</a></td><td>output, labour, capital: 32 US states (Gujarati & Porter, Ex. 7.3)</td><td>C</td></tr><tr><td><a href="data/autocorrelation_data.csv" download>autocorrelation_data.csv</a></td><td>US savings and income, 1970–2005</td><td>A, C</td></tr><tr><td><a href="data/farm_adoption.csv" download>farm_adoption.csv</a></td><td>technology adoption and area, 500 households (hypothetical)</td><td>B, D</td></tr><tr><td><a href="data/ordinal_regression.csv" download>ordinal_regression.csv</a></td><td>adoption intensity of 84 farmers (hypothetical)</td><td>D</td></tr><tr><td><a href="data/panel_data.csv" download>panel_data.csv</a></td><td>net farm income, 12 states × 10 years (hypothetical)</td><td>D</td></tr><tr><td><a href="data/beetle_mortality.csv" download>beetle_mortality.csv</a></td><td>flour beetles killed by 8 doses of CS₂, 481 beetles (Bliss 1935)</td><td>E</td></tr><tr><td><a href="data/rice_cammeo_osmancik.csv" download>rice_cammeo_osmancik.csv</a></td><td>7 image features of 3,810 rice grains, two varieties (Cinar &amp; Koklu 2019, UCI, CC BY 4.0)</td><td>E</td></tr></tbody></table></section>
 
 <section class="part" id="refs"><div class="part-head"><span class="tag">Read more</span><h1>References</h1></div>
 <ul>
@@ -235,6 +258,11 @@ footer .logos{margin-bottom:6px}footer p.small{font-size:12.5px}
 <li>Wooldridge, J. M. <i>Introductory Econometrics: A Modern Approach</i>. Cengage. Ch. 7 (dummy variables), Ch. 17 (limited dependent variables).</li>
 <li>Agresti, A. <i>Categorical Data Analysis</i> and <i>Analysis of Ordinal Categorical Data</i>. Wiley.</li>
 <li>Long, J. S. (1997). <i>Regression Models for Categorical and Limited Dependent Variables</i>. Sage.</li>
+<li>Hosmer, D. W., Lemeshow, S. &amp; Sturdivant, R. X. (2013). <i>Applied Logistic Regression</i>, 3rd ed. Wiley (Hosmer–Lemeshow test, influence diagnostics, model building).</li>
+<li>Bliss, C. I. (1935). The calculation of the dosage-mortality curve. <i>Annals of Applied Biology</i> 22: 134–167 (beetle bioassay data, Part E).</li>
+<li>Finney, D. J. (1971). <i>Probit Analysis</i>, 3rd ed. Cambridge University Press (LD50 and fiducial limits).</li>
+<li>Cinar, I. &amp; Koklu, M. (2019). Classification of rice varieties using artificial intelligence methods. <i>International Journal of Intelligent Systems and Applications in Engineering</i> 7(3): 188–194, doi:10.18201/ijisae.2019355381 (rice data, Part E; UCI Machine Learning Repository, CC BY 4.0).</li>
+<li>Box, G. E. P. &amp; Tidwell, P. W. (1962). Transformation of the independent variables. <i>Technometrics</i> 4: 531–550.</li>
 <li>Koenker, R. (2005). <i>Quantile Regression</i>. Cambridge University Press.</li>
 <li>Belsley, D. A., Kuh, E. &amp; Welsch, R. E. (1980). <i>Regression Diagnostics</i>. Wiley (condition index).</li>
 <li>Software. R: <code>lmtest</code>, <code>car</code>, <code>sandwich</code>, <code>nortest</code>, <code>tseries</code>, <code>moments</code>, <code>AER</code>, <code>MASS</code>, <code>nnet</code>, <code>plm</code>, <code>quantreg</code>. Python: <code>statsmodels</code>, <code>scipy</code>, <code>pandas</code>, <code>matplotlib</code>. In-browser engines: webR (R) and Pyodide (Python).</li>

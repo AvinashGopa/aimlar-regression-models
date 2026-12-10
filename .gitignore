@@ -3,3 +3,4 @@ __pycache__/
 results/screenshots/
 *.log
 .ipynb_checkpoints/
+scripts/graphics/build/

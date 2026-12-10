@@ -26,6 +26,20 @@ BOX_KIND = {"📖 Interpretation": ("interp", "Interpretation"), "🧠 Concept":
             "🎓 For the trainer": ("teach", "For the trainer"), "🧭 Decision rule": ("decision", "Decision rule")}
 
 
+GA = {"A": ("GA_PartA_Simple_Linear_Regression.png", "Simple linear regression"),
+      "B": ("GA_PartB_Multiple_Linear_Regression.png", "Multiple linear regression"),
+      "E": ("GA_PartE_Logistic_Regression.png", "Logistic regression")}
+ROADMAP = ("Regression_Roadmap_All_Tests_and_Assumptions.png", "One-page roadmap: every model, test and assumption")
+
+
+def ga_fig(fname, caption, cls="ga"):
+    if not (SITE / "assets" / "ga" / fname).exists():
+        return ""
+    return (f'<figure class="{cls}"><a href="assets/ga/{fname}" target="_blank" rel="noopener"><img src="assets/ga/{fname}" alt="{html.escape(caption)}" loading="lazy"></a>'
+            f'<figcaption>{html.escape(caption)} · <a href="assets/ga/{fname}" target="_blank" rel="noopener">open full size</a> · '
+            f'<a href="assets/ga/{fname}" download>download PNG</a></figcaption></figure>')
+
+
 def page_name(p):
     return f"part{p['key']}.html"
 
@@ -108,6 +122,8 @@ def nav_html(current, toc):
         if current and p["key"] == current["key"]:
             for aid, txt, lvl in toc:
                 items.append(f'<a href="#{aid}" class="sub{" l1" if lvl == 1 else ""}">{html.escape(txt)}</a>')
+    items.append('<a href="index.html#ga" class="nbh"><b>Graphics</b> · graphical abstracts and roadmap</a>')
+    items.append('<a href="quiz.html" class="nbh"><b>Quiz</b> · test yourself on Parts 0–E</a>')
     return "\n".join(items)
 
 
@@ -178,6 +194,7 @@ def build_part(p, prev_p, next_p):
   <a class="btn ghost" href="notebooks/python/{py_ipynb}" download>⬇ Python .ipynb</a>
   <a class="btn ghost" href="notebooks/R/{r_ipynb}" download>⬇ R .ipynb</a>
 </div>
+{ga_fig(GA[p["key"]][0], "Graphical abstract of " + p["tag"] + ": " + GA[p["key"]][1]) if p["key"] in GA else ""}
 <div class="box teach how"><div class="box-title">How to use this page</div>
 <p>Every step shows the <b>R</b> code of the slides and the same step in <b>Python</b>. Switch with the R / Python / Both buttons at the top, or with the small tabs on each cell. The output under each cell was saved when the notebook was executed. Press <b>▶ Run</b> to run the code <b>in your own browser</b>: R through webR, Python through Pyodide. Nothing needs to be installed. Edit the code and run it again. Earlier cells run automatically first. The first run downloads the engine and takes 20–60 s. In <b>Google Colab</b>, use the buttons above: the notebooks read their data from the course repository.</p></div>
 <section class="part-body">
@@ -223,13 +240,15 @@ def build_home():
             ("autocorrelation_data.csv", "US savings and income, 1970–2005", "A, C"),
             ("farm_adoption.csv", "technology adoption and area, 500 households (hypothetical)", "B, D"),
             ("ordinal_regression.csv", "adoption intensity of 84 farmers (hypothetical)", "D"),
-            ("panel_data.csv", "net farm income, 12 states × 10 years (hypothetical)", "D")])
+            ("panel_data.csv", "net farm income, 12 states × 10 years (hypothetical)", "D"),
+            ("beetle_mortality.csv", "flour beetles killed by 8 doses of CS₂, 481 beetles (Bliss 1935)", "E"),
+            ("rice_cammeo_osmancik.csv", "7 image features of 3,810 rice grains, two varieties (Cinar &amp; Koklu 2019, UCI, CC BY 4.0)", "E")])
     page = HEAD.format(title="Linear and Multiple Regression Models · AIMLAR Day 4", css=CSS) + f'''
 <body class="home">
 <nav id="side"><div class="brand"><img src="assets/uahs_logo.png" alt=""><b>Regression Models<br><span>AIMLAR · Day 4</span></b></div>
 {nav_html(None, [])}
 <a href="#assumptions" class="sub">The ten OLS assumptions</a><a href="#types" class="sub">Types of regression</a>
-<a href="#data" class="sub">Data</a><a href="#refs" class="sub">References</a></nav>
+<a href="#ga" class="sub">Graphical abstracts and roadmap</a><a href="#data" class="sub">Data</a><a href="#refs" class="sub">References</a></nav>
 <main>
 <header class="hero"><div class="wrap">
 {logos("lg")}
@@ -238,19 +257,24 @@ def build_home():
 <p>From checking normality to simple and multiple regression, every assumption tested and interpreted, problems diagnosed and remedied, and the wider family of regression models. Every step is in <b>R</b> and <b>Python</b>, runnable in your browser or in Google Colab.</p>
 <div class="people">{people_html()}</div>
 <p class="prog">{PROGRAMME}</p>
-<div class="cta"><a class="btn" href="part0.html">Start with Part 0 →</a><a class="btn ghost" href="https://github.com/{REPO}">Repository</a></div>
+<div class="cta"><a class="btn" href="part0.html">Start with Part 0 →</a><a class="btn ghost" href="quiz.html">Take the quiz</a><a class="btn ghost" href="#ga">Graphical abstracts</a><a class="btn ghost" href="https://github.com/{REPO}">Repository</a></div>
 </div></header>
 <div class="wrap">
 <div class="glance">
-<div class="stat-tile"><div class="num">5</div><div class="lbl">parts: normality → simple → multiple → problems → other models</div></div>
+<div class="stat-tile"><div class="num">6</div><div class="lbl">parts: normality → simple → multiple → problems → other models → logistic in depth</div></div>
 <div class="stat-tile"><div class="num">10</div><div class="lbl">OLS assumptions, each tested with an interpretation</div></div>
 <div class="stat-tile"><div class="num">R + Python</div><div class="lbl">every step in both languages, runnable in the browser and in Colab</div></div>
 </div>
-<section class="part" id="parts"><div class="part-head"><span class="tag">The course</span><h1>Five parts</h1></div>
+<section class="part" id="parts"><div class="part-head"><span class="tag">The course</span><h1>Six parts</h1></div>
 <div class="pgrid">{"".join(cards)}</div></section>
 {HOME_SECTIONS}
+<section class="part" id="ga"><div class="part-head"><span class="tag">At a glance</span><h1>Graphical abstracts and the one-page roadmap</h1></div>
+<p>The roadmap puts the whole day on one page: how to choose the model from the type of Y, and every assumption with its test, the decision rule and the remedy. The three graphical abstracts summarise simple linear, multiple linear and logistic regression with the real results of the practicals. Click a picture for the full-size PNG (print quality), or download it.</p>
+{ga_fig(*ROADMAP, cls="ga wide")}
+<div class="ga-grid">{"".join(ga_fig(f, "Graphical abstract · " + t) for f, t in GA.values())}</div>
+<p><a class="btn" href="quiz.html">Test yourself: the quiz →</a></p></section>
 <section class="part" id="data"><div class="part-head"><span class="tag">Data</span><h1>Datasets</h1></div>
-<p>All datasets were supplied by the resource persons as Excel workbooks. They are converted to CSV here, and the original workbooks are kept in <a href="https://github.com/{REPO}/tree/main/data/excel">data/excel</a>. The notebooks read them straight from the repository, so nothing needs to be uploaded to Colab.</p>
+<p>The datasets of Parts 0–D were supplied by the resource persons as Excel workbooks; the two Part E datasets are published, public data. They are converted to CSV here, and the original workbooks are kept in <a href="https://github.com/{REPO}/tree/main/data/excel">data/excel</a>. The notebooks read them straight from the repository, so nothing needs to be uploaded to Colab.</p>
 <table class="wide"><thead><tr><th>File</th><th>Contents</th><th>Part</th></tr></thead><tbody>{data_rows}</tbody></table></section>
 {REFERENCES}
 </div>
@@ -271,6 +295,8 @@ def main():
         n, t = build_part(p, PARTS[i - 1] if i else None, PARTS[i + 1] if i + 1 < len(PARTS) else None)
         print(f"{page_name(p)}: {n} code steps (R + Python), {t} sections")
     build_home()
+    import quiz_regression
+    quiz_regression.build(HEAD, CSS, FOOT, nav_html, logos, people_html)
     print("index.html built ->", PAGES)
 
 

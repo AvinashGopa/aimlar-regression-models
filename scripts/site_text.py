@@ -1,6 +1,8 @@
 """CSS and the static sections of the home page."""
 
 CSS = r'''
+figure.ga{margin:18px 0;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}figure.ga img{width:100%;display:block;border-radius:6px}
+figure.ga figcaption{font-size:13.5px;color:var(--grey);margin-top:6px}.ga-grid{display:grid;grid-template-columns:1fr;gap:6px}
 :root{--deep:#173F35;--deep2:#1F5546;--green:#2E7D32;--earth:#7A4A2A;--sky:#2479B5;--gold:#D9A520;--gold2:#F2CF63;
 --red:#B3412E;--cream:#F8F6EE;--grey:#5E6B66;--line:#E0DCCB;--code:#FAF9F4;--ink:#1D2A25;--side:285px;--rblue:#276DC3;--pyblue:#3776AB;--pyyel:#FFD43B}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:60px}
@@ -155,8 +157,8 @@ HOME_SECTIONS = '''
 <tr><td>04 Quantile</td><td><code>quantreg::rq(y ~ x, tau)</code></td><td><code>smf.quantreg().fit(q)</code></td><td>D</td></tr>
 <tr><td>05 Dummy variable</td><td><code>lm(y ~ D * x)</code></td><td><code>smf.ols("y ~ D * x")</code></td><td>B</td></tr>
 <tr><td>censored</td><td>06 Tobit</td><td><code>AER::tobit(y ~ x, left = 0)</code></td><td>ML (<code>GenericLikelihoodModel</code>)</td><td>D</td></tr>
-<tr><td rowspan="3">nominal</td><td>07 Binary logit</td><td><code>glm(family = binomial("logit"))</code></td><td><code>smf.logit</code></td><td>D</td></tr>
-<tr><td>08 Binary probit</td><td><code>glm(family = binomial("probit"))</code></td><td><code>smf.probit</code></td><td>D</td></tr>
+<tr><td rowspan="3">nominal</td><td>07 Binary logit</td><td><code>glm(family = binomial("logit"))</code></td><td><code>smf.logit</code></td><td>D, E</td></tr>
+<tr><td>08 Binary probit</td><td><code>glm(family = binomial("probit"))</code></td><td><code>smf.probit</code></td><td>D, E</td></tr>
 <tr><td>09 Multinomial logit</td><td><code>nnet::multinom</code></td><td><code>sm.MNLogit</code></td><td>D</td></tr>
 <tr><td>ordinal</td><td>10 Ordinal logistic</td><td><code>MASS::polr</code></td><td><code>OrderedModel</code></td><td>D</td></tr>
 <tr><td>units × time</td><td>11 Panel data</td><td><code>plm(model = "within" / "random")</code></td><td>LSDV + GLS by hand</td><td>D</td></tr>
@@ -171,6 +173,11 @@ REFERENCES = '''
 <li>Wooldridge, J. M. <i>Introductory Econometrics: A Modern Approach</i>. Cengage. Ch. 7 (dummy variables), Ch. 17 (limited dependent variables).</li>
 <li>Agresti, A. <i>Categorical Data Analysis</i> and <i>Analysis of Ordinal Categorical Data</i>. Wiley.</li>
 <li>Long, J. S. (1997). <i>Regression Models for Categorical and Limited Dependent Variables</i>. Sage.</li>
+<li>Hosmer, D. W., Lemeshow, S. &amp; Sturdivant, R. X. (2013). <i>Applied Logistic Regression</i>, 3rd ed. Wiley (Hosmer–Lemeshow test, influence diagnostics, model building).</li>
+<li>Bliss, C. I. (1935). The calculation of the dosage-mortality curve. <i>Annals of Applied Biology</i> 22: 134–167 (beetle bioassay data, Part E).</li>
+<li>Finney, D. J. (1971). <i>Probit Analysis</i>, 3rd ed. Cambridge University Press (LD50 and fiducial limits).</li>
+<li>Cinar, I. &amp; Koklu, M. (2019). Classification of rice varieties using artificial intelligence methods. <i>International Journal of Intelligent Systems and Applications in Engineering</i> 7(3): 188–194, doi:10.18201/ijisae.2019355381 (rice data, Part E; UCI Machine Learning Repository, CC BY 4.0).</li>
+<li>Box, G. E. P. &amp; Tidwell, P. W. (1962). Transformation of the independent variables. <i>Technometrics</i> 4: 531–550.</li>
 <li>Koenker, R. (2005). <i>Quantile Regression</i>. Cambridge University Press.</li>
 <li>Belsley, D. A., Kuh, E. &amp; Welsch, R. E. (1980). <i>Regression Diagnostics</i>. Wiley (condition index).</li>
 <li>Software. R: <code>lmtest</code>, <code>car</code>, <code>sandwich</code>, <code>nortest</code>, <code>tseries</code>, <code>moments</code>, <code>AER</code>, <code>MASS</code>, <code>nnet</code>, <code>plm</code>, <code>quantreg</code>. Python: <code>statsmodels</code>, <code>scipy</code>, <code>pandas</code>, <code>matplotlib</code>. In-browser engines: webR (R) and Pyodide (Python).</li>

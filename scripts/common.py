@@ -3,7 +3,7 @@ REPO = "AvinashGopa/aimlar-regression-models"
 PAGES = "https://avinashgopa.github.io/aimlar-regression-models/"
 RAW = f"https://raw.githubusercontent.com/{REPO}/main/"
 COLAB = f"https://colab.research.google.com/github/{REPO}/blob/main/notebooks/"
-PART_ORDER = ["0", "A", "B", "C", "D"]
+PART_ORDER = ["0", "A", "B", "C", "D", "E"]
 
 PROGRAMME = ("ICAR Winter School on “Applications of Artificial Intelligence & Machine Learning in Agricultural "
              "Research” (AIMLAR) · Dept. of Agricultural Statistics, AM & CS, College of Agriculture, UAS Bangalore")

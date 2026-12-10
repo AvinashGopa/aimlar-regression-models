@@ -18,7 +18,13 @@ Each step on the course page shows the session's **R** code next to the same ste
 | **C · When OLS assumptions fail** | **Heteroscedasticity** (graph, Park, Glejser, Spearman, Goldfeld–Quandt, Breusch–Pagan–Godfrey, Koenker, White; remedied by HC1, WLS and log–log). **Multicollinearity** (a Cobb–Douglas function with a returns-to-scale test and a CRS-restricted fit). **Autocorrelation** (ACF, runs, Durbin–Watson, Breusch–Godfrey and Ljung–Box tests; remedied by Newey–West, Cochrane–Orcutt and first differences) | [Python](https://colab.research.google.com/github/AvinashGopa/aimlar-regression-models/blob/main/notebooks/python/PartC_When_OLS_Assumptions_Fail_Python.ipynb) · [R](https://colab.research.google.com/github/AvinashGopa/aimlar-regression-models/blob/main/notebooks/R/PartC_When_OLS_Assumptions_Fail_R.ipynb) |
 | **D · Other regression types** | quantile regression; logit (odds ratios, LR test, McFadden R², classification table, marginal effects); probit; tobit; multinomial logit; ordinal logit with a proportional-odds check; panel data (pooled, fixed and random effects, with F, Breusch–Pagan LM and Hausman tests) | [Python](https://colab.research.google.com/github/AvinashGopa/aimlar-regression-models/blob/main/notebooks/python/PartD_Other_Regression_Types_Python.ipynb) · [R](https://colab.research.google.com/github/AvinashGopa/aimlar-regression-models/blob/main/notebooks/R/PartD_Other_Regression_Types_R.ipynb) |
 
+| **E · Logistic regression in depth** | two real case studies. **Beetle bioassay** (Bliss 1935): grouped binomial data, odds ratios, deviance and Pearson χ² fit tests, logit vs probit vs complementary log-log, LD50/LD90 with delta-method limits. **Rice varieties** (Cinar & Koklu 2019, 3,810 grains): why OLS fails, the multicollinearity trap, odds ratios with CIs, LR test, pseudo-R², Box–Tidwell, VIF, EPV, separation, Cook's distance (and why not to delete), Hosmer–Lemeshow, confusion matrix, ROC/AUC, Youden cut-off, Brier score, 10-fold CV, marginal effects, a reporting template | [Python](https://colab.research.google.com/github/AvinashGopa/aimlar-regression-models/blob/main/notebooks/python/PartE_Logistic_Regression_Python.ipynb) · [R](https://colab.research.google.com/github/AvinashGopa/aimlar-regression-models/blob/main/notebooks/R/PartE_Logistic_Regression_R.ipynb) |
+
 The notebooks read their data from this repository, so Colab needs no upload.
+
+**Also on the course page:**
+- **Graphical abstracts** for simple linear, multiple linear and logistic regression, and a **one-page roadmap** of every model, assumption, test, decision rule and remedy. These are print-quality PNGs in `docs/assets/ga/`, made with `scripts/graphics/`.
+- A **quiz** (`quiz.html`): 41 multiple-choice questions on Parts 0–E with instant feedback, about half of them on the actual results of the practicals.
 
 ## Data (`data/`)
 
@@ -35,23 +41,25 @@ The notebooks read their data from this repository, so Colab needs no upload.
 | `farm_adoption.csv` | 500 households (hypothetical) | Part D |
 | `ordinal_regression.csv` | 84 farmers (hypothetical) | Part D |
 | `panel_data.csv` | 120 state-years (hypothetical) | Part D |
+| `beetle_mortality.csv` | 8 doses of CS₂, 481 flour beetles (Bliss 1935, *Ann. Appl. Biol.* 22: 134–167) | Part E |
+| `rice_cammeo_osmancik.csv` | 3,810 rice grains, 7 image features, 2 varieties (Cinar & Koklu 2019, doi:10.18201/ijisae.2019355381; UCI, CC BY 4.0) | Part E |
 
-The CSVs are full-precision copies of the session's Excel files, which are kept in `data/original/` (original names) and `data/excel/` (renamed).
+The Part 0–D CSVs are full-precision copies of the session's Excel files, which are kept in `data/original/` (original names) and `data/excel/` (renamed).
 
 ## Repository layout
 
 ```
-docs/        the course page (GitHub Pages): index.html, part0.html … partD.html, assets/ (runner.js, logos), data/, notebooks/
+docs/        the course page (GitHub Pages): index.html, part0.html … partE.html, quiz.html, assets/ (runner.js, quiz.js, logos, ga/ graphics), data/, notebooks/
 notebooks/   R/ and python/: executed notebooks, one pair per part
 data/        CSVs, plus the original Excel files
-scripts/     part_0.py … part_D.py (content), nbbuild.py (build and execute notebooks), facts.R (reference numbers),
+scripts/     part_0.py … part_E.py (content), quiz_regression.py + quiz.js (quiz), graphics/ (graphical abstracts), nbbuild.py (build and execute notebooks), facts.R (reference numbers),
              build_site.py + site_text.py (web pages), test_page.py (headless-browser test), make_data.py, common.py
 results/     facts_R.json: every number quoted in the text, computed by facts.R
 ```
 
 ## How the numbers are checked
 
-The numbers quoted in the text are not typed by hand. `scripts/facts.R` computes them into `results/facts_R.json`, and the text pulls them from there. Each notebook is executed in R and in Python, and the key estimates and p-values from both runs are compared with `facts_R.json` (124 numbers, relative tolerance 1e-6, with a few marginal effects at 1e-5). `scripts/test_page.py` then runs every cell of every page in headless Chrome, under webR and under Pyodide.
+The numbers quoted in the text are not typed by hand. `scripts/facts.R` computes them into `results/facts_R.json`, and the text pulls them from there. Each notebook is executed in R and in Python, and the key estimates and p-values from both runs are compared with `facts_R.json` (147 numbers, relative tolerance 1e-6 for most; up to 1e-3 for a few quantities from iterative fits, such as Box–Tidwell p-values and Cook's distances). `scripts/test_page.py` then runs every cell of every page in headless Chrome, under webR and under Pyodide.
 
 ## Rebuilding
 
