@@ -123,7 +123,7 @@ def nav_html(current, toc):
             for aid, txt, lvl in toc:
                 items.append(f'<a href="#{aid}" class="sub{" l1" if lvl == 1 else ""}">{html.escape(txt)}</a>')
     items.append('<a href="index.html#ga" class="nbh"><b>Graphics</b> · graphical abstracts and roadmap</a>')
-    items.append('<a href="quiz.html" class="nbh"><b>Quiz</b> · test yourself on Parts 0–E</a>')
+    items.append('<a href="quiz.html" class="nbh"><b>Quiz</b> · test yourself on the Prologue and Parts 0–E</a>')
     return "\n".join(items)
 
 
@@ -149,6 +149,8 @@ FOOT = f'''<footer><div class="wrap">
 <p><b>{TOPIC}</b><br>{PROGRAMME} · {SESSION}</p>
 <p>Resource persons: <b>{RP1[0]}</b>, {RP1[1]}, {RP1[2]} · <b>{RP2[0]}</b>, {RP2[1]}, KSNUAHS, Shivamogga</p>
 <p class="small">Source code, notebooks and data: <a href="https://github.com/{REPO}">github.com/{REPO}</a> · R runs in the browser through webR, Python through Pyodide.</p>
+<p class="madeby"><a href="https://www.aviqlabs.com" target="_blank" rel="noopener"><img src="assets/avyagraha_logo_blue.png" alt="Avyagraha"></a>
+<span>Web pages, notebooks, graphics and quiz prepared by <b>Avyagraha Research and Analytics LLP</b> · <a href="https://www.aviqlabs.com" target="_blank" rel="noopener">www.aviqlabs.com</a></span></p>
 </div></footer>'''
 
 
@@ -208,6 +210,7 @@ def build_part(p, prev_p, next_p):
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/r/r.min.js"></script>
 <script src="assets/runner.js"></script>
+{f'<script src="assets/{p["page_js"]}"></script>' if p.get("page_js") else ""}
 <script>{TOC_JS}</script>
 </body></html>'''
     (SITE / page_name(p)).write_text(page)
@@ -230,6 +233,7 @@ def build_home():
 <a class="btn colab r" href="{COLAB}R/{r_ipynb}" target="_blank" rel="noopener">R · Colab</a></div></div>''')
     data_rows = "".join(
         f'<tr><td><a href="data/{f}" download>{f}</a></td><td>{desc}</td><td>{part}</td></tr>' for f, desc, part in [
+            ("galton_heights.csv", "mid-parent and adult child height (inches), 928 children of 205 families (Galton 1886; R package HistData)", "Prologue"),
             ("normality_test.csv", "30 plant dry weights (g), 3 groups", "0"),
             ("simple_linear_regression.csv", "consumption expenditure and income, 30 households", "A"),
             ("multiple_linear_regression.csv", "annual sales and 5 economic indicators, 16 years", "B"),
@@ -257,15 +261,16 @@ def build_home():
 <p>From checking normality to simple and multiple regression, every assumption tested and interpreted, problems diagnosed and remedied, and the wider family of regression models. Every step is in <b>R</b> and <b>Python</b>, runnable in your browser or in Google Colab.</p>
 <div class="people">{people_html()}</div>
 <p class="prog">{PROGRAMME}</p>
-<div class="cta"><a class="btn" href="part0.html">Start with Part 0 →</a><a class="btn ghost" href="quiz.html">Take the quiz</a><a class="btn ghost" href="#ga">Graphical abstracts</a><a class="btn ghost" href="https://github.com/{REPO}">Repository</a></div>
+<p class="hero-credit"><img src="assets/avyagraha_logo_white.png" alt="Avyagraha"><span>Course website, notebooks, graphics and quiz by<br><b>Avyagraha Research and Analytics LLP</b></span></p>
+<div class="cta"><a class="btn" href="partS.html">Start with the story of regression →</a><a class="btn ghost" href="part0.html">Part 0</a><a class="btn ghost" href="quiz.html">Take the quiz</a><a class="btn ghost" href="#ga">Graphical abstracts</a><a class="btn ghost" href="https://github.com/{REPO}">Repository</a></div>
 </div></header>
 <div class="wrap">
 <div class="glance">
-<div class="stat-tile"><div class="num">6</div><div class="lbl">parts: normality → simple → multiple → problems → other models → logistic in depth</div></div>
+<div class="stat-tile"><div class="num">1 + 6</div><div class="lbl">a prologue (why "regression"?), then six parts: normality → simple → multiple → problems → other models → logistic in depth</div></div>
 <div class="stat-tile"><div class="num">10</div><div class="lbl">OLS assumptions, each tested with an interpretation</div></div>
 <div class="stat-tile"><div class="num">R + Python</div><div class="lbl">every step in both languages, runnable in the browser and in Colab</div></div>
 </div>
-<section class="part" id="parts"><div class="part-head"><span class="tag">The course</span><h1>Six parts</h1></div>
+<section class="part" id="parts"><div class="part-head"><span class="tag">The course</span><h1>A prologue and six parts</h1></div>
 <div class="pgrid">{"".join(cards)}</div></section>
 {HOME_SECTIONS}
 <section class="part" id="ga"><div class="part-head"><span class="tag">At a glance</span><h1>Graphical abstracts and the one-page roadmap</h1></div>
@@ -274,7 +279,7 @@ def build_home():
 <div class="ga-grid">{"".join(ga_fig(f, "Graphical abstract · " + t) for f, t in GA.values())}</div>
 <p><a class="btn" href="quiz.html">Test yourself: the quiz →</a></p></section>
 <section class="part" id="data"><div class="part-head"><span class="tag">Data</span><h1>Datasets</h1></div>
-<p>The datasets of Parts 0–D were supplied by the resource persons as Excel workbooks; the two Part E datasets are published, public data. They are converted to CSV here, and the original workbooks are kept in <a href="https://github.com/{REPO}/tree/main/data/excel">data/excel</a>. The notebooks read them straight from the repository, so nothing needs to be uploaded to Colab.</p>
+<p>The datasets of Parts 0–D were supplied by the resource persons as Excel workbooks; Galton's heights (Prologue) and the two Part E datasets are published, public data. They are converted to CSV here, and the original workbooks are kept in <a href="https://github.com/{REPO}/tree/main/data/excel">data/excel</a>. The notebooks read them straight from the repository, so nothing needs to be uploaded to Colab.</p>
 <table class="wide"><thead><tr><th>File</th><th>Contents</th><th>Part</th></tr></thead><tbody>{data_rows}</tbody></table></section>
 {REFERENCES}
 </div>
@@ -294,6 +299,7 @@ def main():
     for i, p in enumerate(PARTS):
         n, t = build_part(p, PARTS[i - 1] if i else None, PARTS[i + 1] if i + 1 < len(PARTS) else None)
         print(f"{page_name(p)}: {n} code steps (R + Python), {t} sections")
+    shutil.copy(ROOT / "scripts" / "story.js", SITE / "assets" / "story.js")
     build_home()
     import quiz_regression
     quiz_regression.build(HEAD, CSS, FOOT, nav_html, logos, people_html)

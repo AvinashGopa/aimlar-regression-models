@@ -123,11 +123,31 @@ figure{margin:6px 0;text-align:center}figure img{max-width:100%;height:auto}
 .flow div b{display:block;color:var(--deep)}
 footer{background:var(--cream);border-top:4px solid var(--gold);margin-top:40px;padding:18px 0 8px;font-size:14px;color:var(--grey)}
 footer .logos{margin-bottom:6px}footer p.small{font-size:12.5px}
+footer p.madeby{display:flex;align-items:center;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid #e3dcc6}
+footer p.madeby img{height:46px;width:auto;display:block}
+.hero-credit{display:flex;align-items:center;gap:12px;margin:12px 0 4px;font-size:13.5px;line-height:1.35;color:#E8EFEC}
+.hero-credit img{height:52px;width:auto}
+.story-widget{border:1.5px solid var(--deep);border-radius:8px;background:#fff;padding:14px 16px;margin:14px 0 18px}
+.story-widget .sw-head{font-weight:700;color:var(--deep);margin-bottom:8px}
+.story-widget .sw-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px}
+.story-widget input[type=range]{width:min(420px,70%);accent-color:var(--deep)}
+.story-widget svg{width:100%;height:auto;display:block;margin-top:6px;touch-action:none;user-select:none}
+.story-widget .sw-read,.story-widget .sw-eq{font-size:15px;line-height:1.5;margin-top:6px}
+.story-widget .sw-eq{min-height:3em}
+.story-widget .sw-controls{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:14px;margin-bottom:6px}
+.story-widget .sw-grp{display:inline-flex;gap:6px;align-items:center}
+.story-widget button{font:inherit;font-size:13.5px;padding:5px 10px;border:1px solid #9AA5A0;background:#fff;border-radius:5px;cursor:pointer}
+.story-widget button.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.story-widget .sw-tag{font-size:13px;color:#7A5E0A;background:#FBF4DF;padding:1px 6px;border-radius:4px}
+.story-widget .sw-small{font-size:13px;color:var(--grey)}
+.story-widget .sw-note{font-size:13px;color:var(--grey);margin-top:4px}
+.story-widget .sw-pt{cursor:grab}
 @media (max-width:900px){nav#side{display:none}main{margin-left:0}.wrap{padding:0 16px 30px}#eng-bar{padding:6px 12px}.pgrid,.glance{grid-template-columns:1fr}.hero-top{flex-direction:column;align-items:flex-start}.logos.md{flex-direction:row}header.hero h1{font-size:27px}}
 </style></head>
-<body class="show-r" data-part="C" data-files="autocorrelation_data.csv,beetle_mortality.csv,dummy_intercept.csv,dummy_slope.csv,farm_adoption.csv,heteroscedasticity_test.csv,multicollinearity_data.csv,multiple_linear_regression.csv,normality_test.csv,ordinal_regression.csv,panel_data.csv,rice_cammeo_osmancik.csv,simple_linear_regression.csv,standardised_regression.csv" data-rpkgs="lmtest,car,sandwich,tseries">
+<body class="show-r" data-part="C" data-files="autocorrelation_data.csv,beetle_mortality.csv,dummy_intercept.csv,dummy_slope.csv,farm_adoption.csv,galton_heights.csv,heteroscedasticity_test.csv,multicollinearity_data.csv,multiple_linear_regression.csv,normality_test.csv,ordinal_regression.csv,panel_data.csv,rice_cammeo_osmancik.csv,simple_linear_regression.csv,standardised_regression.csv" data-rpkgs="lmtest,car,sandwich,tseries">
 <nav id="side"><div class="brand"><img src="assets/uahs_logo.png" alt=""><b>Regression Models<br><span>AIMLAR · Day 4</span></b></div>
 <a href="index.html" class="nbh">🏠 Home</a>
+<a href="partS.html" class="nbh"><b>Prologue</b> · The story of regression</a>
 <a href="part0.html" class="nbh"><b>Part 0</b> · Checking normality</a>
 <a href="partA.html" class="nbh"><b>Part A</b> · Simple linear regression</a>
 <a href="partB.html" class="nbh"><b>Part B</b> · Multiple linear regression</a>
@@ -157,7 +177,7 @@ footer .logos{margin-bottom:6px}footer p.small{font-size:12.5px}
 <a href="partD.html" class="nbh"><b>Part D</b> · Quantile, logit, probit, tobit, ordinal, panel</a>
 <a href="partE.html" class="nbh"><b>Part E</b> · Logistic regression: case studies</a>
 <a href="index.html#ga" class="nbh"><b>Graphics</b> · graphical abstracts and roadmap</a>
-<a href="quiz.html" class="nbh"><b>Quiz</b> · test yourself on Parts 0–E</a></nav>
+<a href="quiz.html" class="nbh"><b>Quiz</b> · test yourself on the Prologue and Parts 0–E</a></nav>
 <main>
 <header class="hero small"><div class="wrap">
 <div class="hero-top"><div class="logos md"><img src="assets/uahs_logo.png" alt="KSNUAHS Shivamogga" class="uahs"><img src="assets/uas_logo.png" alt="UAS Bangalore" class="round"><img src="assets/icar_logo.png" alt="ICAR" class="icar"></div><div><div class="kicker">Linear and Multiple Regression Models for Agricultural Prediction and Forecasting</div><h1><span class="tagpill">Part C</span> When OLS assumptions fail: heteroscedasticity, multicollinearity, autocorrelation</h1>
@@ -4382,12 +4402,15 @@ DW = 2.1022</pre></div></div></div><div class="box interp"><div class="box-title
 <p><b>Linear and Multiple Regression Models for Agricultural Prediction and Forecasting</b><br>ICAR Winter School on “Applications of Artificial Intelligence & Machine Learning in Agricultural Research” (AIMLAR) · Dept. of Agricultural Statistics, AM & CS, College of Agriculture, UAS Bangalore · Day 4 · Saturday, 5 December 2026</p>
 <p>Resource persons: <b>Dr. Kiran Kumar R Patil</b>, Assistant Professor, Agricultural Economics, Keladi Shivappa Nayaka University of Agricultural and Horticultural Sciences (KSNUAHS), Shivamogga · <b>Ms. Meghana</b>, Economist, KSNUAHS, Shivamogga</p>
 <p class="small">Source code, notebooks and data: <a href="https://github.com/AvinashGopa/aimlar-regression-models">github.com/AvinashGopa/aimlar-regression-models</a> · R runs in the browser through webR, Python through Pyodide.</p>
+<p class="madeby"><a href="https://www.aviqlabs.com" target="_blank" rel="noopener"><img src="assets/avyagraha_logo_blue.png" alt="Avyagraha"></a>
+<span>Web pages, notebooks, graphics and quiz prepared by <b>Avyagraha Research and Analytics LLP</b> · <a href="https://www.aviqlabs.com" target="_blank" rel="noopener">www.aviqlabs.com</a></span></p>
 </div></footer>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/r/r.min.js"></script>
 <script src="assets/runner.js"></script>
+
 <script>(function(){const links=[...document.querySelectorAll("nav#side a.sub")];const map=new Map(links.map(a=>[a.getAttribute("href").slice(1),a]));
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove("active"));const a=map.get(e.target.id);if(a){a.classList.add("active");}}})},{rootMargin:"-10% 0px -80% 0px"});
 map.forEach((a,id)=>{const el=document.getElementById(id);if(el)io.observe(el);});})();</script>

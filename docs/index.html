@@ -123,11 +123,31 @@ figure{margin:6px 0;text-align:center}figure img{max-width:100%;height:auto}
 .flow div b{display:block;color:var(--deep)}
 footer{background:var(--cream);border-top:4px solid var(--gold);margin-top:40px;padding:18px 0 8px;font-size:14px;color:var(--grey)}
 footer .logos{margin-bottom:6px}footer p.small{font-size:12.5px}
+footer p.madeby{display:flex;align-items:center;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid #e3dcc6}
+footer p.madeby img{height:46px;width:auto;display:block}
+.hero-credit{display:flex;align-items:center;gap:12px;margin:12px 0 4px;font-size:13.5px;line-height:1.35;color:#E8EFEC}
+.hero-credit img{height:52px;width:auto}
+.story-widget{border:1.5px solid var(--deep);border-radius:8px;background:#fff;padding:14px 16px;margin:14px 0 18px}
+.story-widget .sw-head{font-weight:700;color:var(--deep);margin-bottom:8px}
+.story-widget .sw-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px}
+.story-widget input[type=range]{width:min(420px,70%);accent-color:var(--deep)}
+.story-widget svg{width:100%;height:auto;display:block;margin-top:6px;touch-action:none;user-select:none}
+.story-widget .sw-read,.story-widget .sw-eq{font-size:15px;line-height:1.5;margin-top:6px}
+.story-widget .sw-eq{min-height:3em}
+.story-widget .sw-controls{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:14px;margin-bottom:6px}
+.story-widget .sw-grp{display:inline-flex;gap:6px;align-items:center}
+.story-widget button{font:inherit;font-size:13.5px;padding:5px 10px;border:1px solid #9AA5A0;background:#fff;border-radius:5px;cursor:pointer}
+.story-widget button.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.story-widget .sw-tag{font-size:13px;color:#7A5E0A;background:#FBF4DF;padding:1px 6px;border-radius:4px}
+.story-widget .sw-small{font-size:13px;color:var(--grey)}
+.story-widget .sw-note{font-size:13px;color:var(--grey);margin-top:4px}
+.story-widget .sw-pt{cursor:grab}
 @media (max-width:900px){nav#side{display:none}main{margin-left:0}.wrap{padding:0 16px 30px}#eng-bar{padding:6px 12px}.pgrid,.glance{grid-template-columns:1fr}.hero-top{flex-direction:column;align-items:flex-start}.logos.md{flex-direction:row}header.hero h1{font-size:27px}}
 </style></head>
 <body class="home">
 <nav id="side"><div class="brand"><img src="assets/uahs_logo.png" alt=""><b>Regression Models<br><span>AIMLAR · Day 4</span></b></div>
 <a href="index.html" class="nbh">🏠 Home</a>
+<a href="partS.html" class="nbh"><b>Prologue</b> · The story of regression</a>
 <a href="part0.html" class="nbh"><b>Part 0</b> · Checking normality</a>
 <a href="partA.html" class="nbh"><b>Part A</b> · Simple linear regression</a>
 <a href="partB.html" class="nbh"><b>Part B</b> · Multiple linear regression</a>
@@ -135,7 +155,7 @@ footer .logos{margin-bottom:6px}footer p.small{font-size:12.5px}
 <a href="partD.html" class="nbh"><b>Part D</b> · Quantile, logit, probit, tobit, ordinal, panel</a>
 <a href="partE.html" class="nbh"><b>Part E</b> · Logistic regression: case studies</a>
 <a href="index.html#ga" class="nbh"><b>Graphics</b> · graphical abstracts and roadmap</a>
-<a href="quiz.html" class="nbh"><b>Quiz</b> · test yourself on Parts 0–E</a>
+<a href="quiz.html" class="nbh"><b>Quiz</b> · test yourself on the Prologue and Parts 0–E</a>
 <a href="#assumptions" class="sub">The ten OLS assumptions</a><a href="#types" class="sub">Types of regression</a>
 <a href="#ga" class="sub">Graphical abstracts and roadmap</a><a href="#data" class="sub">Data</a><a href="#refs" class="sub">References</a></nav>
 <main>
@@ -146,16 +166,22 @@ footer .logos{margin-bottom:6px}footer p.small{font-size:12.5px}
 <p>From checking normality to simple and multiple regression, every assumption tested and interpreted, problems diagnosed and remedied, and the wider family of regression models. Every step is in <b>R</b> and <b>Python</b>, runnable in your browser or in Google Colab.</p>
 <div class="people"><div class="person">Dr. Kiran Kumar R Patil<small>Assistant Professor, Agricultural Economics · KSNUAHS, Shivamogga</small></div><div class="person">Ms. Meghana<small>Economist · KSNUAHS, Shivamogga</small></div></div>
 <p class="prog">ICAR Winter School on “Applications of Artificial Intelligence & Machine Learning in Agricultural Research” (AIMLAR) · Dept. of Agricultural Statistics, AM & CS, College of Agriculture, UAS Bangalore</p>
-<div class="cta"><a class="btn" href="part0.html">Start with Part 0 →</a><a class="btn ghost" href="quiz.html">Take the quiz</a><a class="btn ghost" href="#ga">Graphical abstracts</a><a class="btn ghost" href="https://github.com/AvinashGopa/aimlar-regression-models">Repository</a></div>
+<p class="hero-credit"><img src="assets/avyagraha_logo_white.png" alt="Avyagraha"><span>Course website, notebooks, graphics and quiz by<br><b>Avyagraha Research and Analytics LLP</b></span></p>
+<div class="cta"><a class="btn" href="partS.html">Start with the story of regression →</a><a class="btn ghost" href="part0.html">Part 0</a><a class="btn ghost" href="quiz.html">Take the quiz</a><a class="btn ghost" href="#ga">Graphical abstracts</a><a class="btn ghost" href="https://github.com/AvinashGopa/aimlar-regression-models">Repository</a></div>
 </div></header>
 <div class="wrap">
 <div class="glance">
-<div class="stat-tile"><div class="num">6</div><div class="lbl">parts: normality → simple → multiple → problems → other models → logistic in depth</div></div>
+<div class="stat-tile"><div class="num">1 + 6</div><div class="lbl">a prologue (why "regression"?), then six parts: normality → simple → multiple → problems → other models → logistic in depth</div></div>
 <div class="stat-tile"><div class="num">10</div><div class="lbl">OLS assumptions, each tested with an interpretation</div></div>
 <div class="stat-tile"><div class="num">R + Python</div><div class="lbl">every step in both languages, runnable in the browser and in Colab</div></div>
 </div>
-<section class="part" id="parts"><div class="part-head"><span class="tag">The course</span><h1>Six parts</h1></div>
-<div class="pgrid"><div class="pcard"><div class="ptag">Part 0</div><h3><a href="part0.html">Checking normality before regression</a></h3>
+<section class="part" id="parts"><div class="part-head"><span class="tag">The course</span><h1>A prologue and six parts</h1></div>
+<div class="pgrid"><div class="pcard"><div class="ptag">Prologue</div><h3><a href="partS.html">Why is it called regression? Galton&#x27;s story and the idea behind the method</a></h3>
+<p>where the word <em>regression</em> comes from; what Sir Francis Galton actually saw in 1886 (<strong>regression towards the mean</strong>), seen again in his own data; why it happens; how the name passed to the statistical method that the rest of this course uses; and what regression means today. Two small interactive boxes let you move the data and watch the line respond.</p>
+
+<div class="pbtns"><a class="btn" href="partS.html">Open the page →</a>
+<a class="btn colab" href="https://colab.research.google.com/github/AvinashGopa/aimlar-regression-models/blob/main/notebooks/python/Prologue_Story_of_Regression_Python.ipynb" target="_blank" rel="noopener">Python · Colab</a>
+<a class="btn colab r" href="https://colab.research.google.com/github/AvinashGopa/aimlar-regression-models/blob/main/notebooks/R/Prologue_Story_of_Regression_R.ipynb" target="_blank" rel="noopener">R · Colab</a></div></div><div class="pcard"><div class="ptag">Part 0</div><h3><a href="part0.html">Checking normality before regression</a></h3>
 <p>what &quot;normally distributed&quot; means, why it matters for t, F and regression tests, how to <em>see</em> normality with five graphs, and how to <em>test</em> it with six formal tests, each with its hypotheses and an interpretation of the result.</p>
 
 <div class="pbtns"><a class="btn" href="part0.html">Open the page →</a>
@@ -248,8 +274,8 @@ footer .logos{margin-bottom:6px}footer p.small{font-size:12.5px}
 <div class="ga-grid"><figure class="ga"><a href="assets/ga/GA_PartA_Simple_Linear_Regression.png" target="_blank" rel="noopener"><img src="assets/ga/GA_PartA_Simple_Linear_Regression.png" alt="Graphical abstract · Simple linear regression" loading="lazy"></a><figcaption>Graphical abstract · Simple linear regression · <a href="assets/ga/GA_PartA_Simple_Linear_Regression.png" target="_blank" rel="noopener">open full size</a> · <a href="assets/ga/GA_PartA_Simple_Linear_Regression.png" download>download PNG</a></figcaption></figure><figure class="ga"><a href="assets/ga/GA_PartB_Multiple_Linear_Regression.png" target="_blank" rel="noopener"><img src="assets/ga/GA_PartB_Multiple_Linear_Regression.png" alt="Graphical abstract · Multiple linear regression" loading="lazy"></a><figcaption>Graphical abstract · Multiple linear regression · <a href="assets/ga/GA_PartB_Multiple_Linear_Regression.png" target="_blank" rel="noopener">open full size</a> · <a href="assets/ga/GA_PartB_Multiple_Linear_Regression.png" download>download PNG</a></figcaption></figure><figure class="ga"><a href="assets/ga/GA_PartE_Logistic_Regression.png" target="_blank" rel="noopener"><img src="assets/ga/GA_PartE_Logistic_Regression.png" alt="Graphical abstract · Logistic regression" loading="lazy"></a><figcaption>Graphical abstract · Logistic regression · <a href="assets/ga/GA_PartE_Logistic_Regression.png" target="_blank" rel="noopener">open full size</a> · <a href="assets/ga/GA_PartE_Logistic_Regression.png" download>download PNG</a></figcaption></figure></div>
 <p><a class="btn" href="quiz.html">Test yourself: the quiz →</a></p></section>
 <section class="part" id="data"><div class="part-head"><span class="tag">Data</span><h1>Datasets</h1></div>
-<p>The datasets of Parts 0–D were supplied by the resource persons as Excel workbooks; the two Part E datasets are published, public data. They are converted to CSV here, and the original workbooks are kept in <a href="https://github.com/AvinashGopa/aimlar-regression-models/tree/main/data/excel">data/excel</a>. The notebooks read them straight from the repository, so nothing needs to be uploaded to Colab.</p>
-<table class="wide"><thead><tr><th>File</th><th>Contents</th><th>Part</th></tr></thead><tbody><tr><td><a href="data/normality_test.csv" download>normality_test.csv</a></td><td>30 plant dry weights (g), 3 groups</td><td>0</td></tr><tr><td><a href="data/simple_linear_regression.csv" download>simple_linear_regression.csv</a></td><td>consumption expenditure and income, 30 households</td><td>A</td></tr><tr><td><a href="data/multiple_linear_regression.csv" download>multiple_linear_regression.csv</a></td><td>annual sales and 5 economic indicators, 16 years</td><td>B</td></tr><tr><td><a href="data/standardised_regression.csv" download>standardised_regression.csv</a></td><td>crop yield and 5 inputs, 20 farms</td><td>B</td></tr><tr><td><a href="data/dummy_intercept.csv / dummy_slope.csv" download>dummy_intercept.csv / dummy_slope.csv</a></td><td>gross returns, water used, group dummy, 20 farms</td><td>B</td></tr><tr><td><a href="data/heteroscedasticity_test.csv" download>heteroscedasticity_test.csv</a></td><td>gross returns per farm and water used, 50 farms</td><td>C, D</td></tr><tr><td><a href="data/multicollinearity_data.csv" download>multicollinearity_data.csv</a></td><td>output, labour, capital: 32 US states (Gujarati & Porter, Ex. 7.3)</td><td>C</td></tr><tr><td><a href="data/autocorrelation_data.csv" download>autocorrelation_data.csv</a></td><td>US savings and income, 1970–2005</td><td>A, C</td></tr><tr><td><a href="data/farm_adoption.csv" download>farm_adoption.csv</a></td><td>technology adoption and area, 500 households (hypothetical)</td><td>B, D</td></tr><tr><td><a href="data/ordinal_regression.csv" download>ordinal_regression.csv</a></td><td>adoption intensity of 84 farmers (hypothetical)</td><td>D</td></tr><tr><td><a href="data/panel_data.csv" download>panel_data.csv</a></td><td>net farm income, 12 states × 10 years (hypothetical)</td><td>D</td></tr><tr><td><a href="data/beetle_mortality.csv" download>beetle_mortality.csv</a></td><td>flour beetles killed by 8 doses of CS₂, 481 beetles (Bliss 1935)</td><td>E</td></tr><tr><td><a href="data/rice_cammeo_osmancik.csv" download>rice_cammeo_osmancik.csv</a></td><td>7 image features of 3,810 rice grains, two varieties (Cinar &amp; Koklu 2019, UCI, CC BY 4.0)</td><td>E</td></tr></tbody></table></section>
+<p>The datasets of Parts 0–D were supplied by the resource persons as Excel workbooks; Galton's heights (Prologue) and the two Part E datasets are published, public data. They are converted to CSV here, and the original workbooks are kept in <a href="https://github.com/AvinashGopa/aimlar-regression-models/tree/main/data/excel">data/excel</a>. The notebooks read them straight from the repository, so nothing needs to be uploaded to Colab.</p>
+<table class="wide"><thead><tr><th>File</th><th>Contents</th><th>Part</th></tr></thead><tbody><tr><td><a href="data/galton_heights.csv" download>galton_heights.csv</a></td><td>mid-parent and adult child height (inches), 928 children of 205 families (Galton 1886; R package HistData)</td><td>Prologue</td></tr><tr><td><a href="data/normality_test.csv" download>normality_test.csv</a></td><td>30 plant dry weights (g), 3 groups</td><td>0</td></tr><tr><td><a href="data/simple_linear_regression.csv" download>simple_linear_regression.csv</a></td><td>consumption expenditure and income, 30 households</td><td>A</td></tr><tr><td><a href="data/multiple_linear_regression.csv" download>multiple_linear_regression.csv</a></td><td>annual sales and 5 economic indicators, 16 years</td><td>B</td></tr><tr><td><a href="data/standardised_regression.csv" download>standardised_regression.csv</a></td><td>crop yield and 5 inputs, 20 farms</td><td>B</td></tr><tr><td><a href="data/dummy_intercept.csv / dummy_slope.csv" download>dummy_intercept.csv / dummy_slope.csv</a></td><td>gross returns, water used, group dummy, 20 farms</td><td>B</td></tr><tr><td><a href="data/heteroscedasticity_test.csv" download>heteroscedasticity_test.csv</a></td><td>gross returns per farm and water used, 50 farms</td><td>C, D</td></tr><tr><td><a href="data/multicollinearity_data.csv" download>multicollinearity_data.csv</a></td><td>output, labour, capital: 32 US states (Gujarati & Porter, Ex. 7.3)</td><td>C</td></tr><tr><td><a href="data/autocorrelation_data.csv" download>autocorrelation_data.csv</a></td><td>US savings and income, 1970–2005</td><td>A, C</td></tr><tr><td><a href="data/farm_adoption.csv" download>farm_adoption.csv</a></td><td>technology adoption and area, 500 households (hypothetical)</td><td>B, D</td></tr><tr><td><a href="data/ordinal_regression.csv" download>ordinal_regression.csv</a></td><td>adoption intensity of 84 farmers (hypothetical)</td><td>D</td></tr><tr><td><a href="data/panel_data.csv" download>panel_data.csv</a></td><td>net farm income, 12 states × 10 years (hypothetical)</td><td>D</td></tr><tr><td><a href="data/beetle_mortality.csv" download>beetle_mortality.csv</a></td><td>flour beetles killed by 8 doses of CS₂, 481 beetles (Bliss 1935)</td><td>E</td></tr><tr><td><a href="data/rice_cammeo_osmancik.csv" download>rice_cammeo_osmancik.csv</a></td><td>7 image features of 3,810 rice grains, two varieties (Cinar &amp; Koklu 2019, UCI, CC BY 4.0)</td><td>E</td></tr></tbody></table></section>
 
 <section class="part" id="refs"><div class="part-head"><span class="tag">Read more</span><h1>References</h1></div>
 <ul>
@@ -259,6 +285,7 @@ footer .logos{margin-bottom:6px}footer p.small{font-size:12.5px}
 <li>Agresti, A. <i>Categorical Data Analysis</i> and <i>Analysis of Ordinal Categorical Data</i>. Wiley.</li>
 <li>Long, J. S. (1997). <i>Regression Models for Categorical and Limited Dependent Variables</i>. Sage.</li>
 <li>Hosmer, D. W., Lemeshow, S. &amp; Sturdivant, R. X. (2013). <i>Applied Logistic Regression</i>, 3rd ed. Wiley (Hosmer–Lemeshow test, influence diagnostics, model building).</li>
+<li>Galton, F. (1886). Regression towards mediocrity in hereditary stature. <i>Journal of the Anthropological Institute of Great Britain and Ireland</i> 15: 246–263 (family heights, Prologue; data via the R package HistData, Friendly).</li>
 <li>Bliss, C. I. (1935). The calculation of the dosage-mortality curve. <i>Annals of Applied Biology</i> 22: 134–167 (beetle bioassay data, Part E).</li>
 <li>Finney, D. J. (1971). <i>Probit Analysis</i>, 3rd ed. Cambridge University Press (LD50 and fiducial limits).</li>
 <li>Cinar, I. &amp; Koklu, M. (2019). Classification of rice varieties using artificial intelligence methods. <i>International Journal of Intelligent Systems and Applications in Engineering</i> 7(3): 188–194, doi:10.18201/ijisae.2019355381 (rice data, Part E; UCI Machine Learning Repository, CC BY 4.0).</li>
@@ -274,5 +301,7 @@ footer .logos{margin-bottom:6px}footer p.small{font-size:12.5px}
 <p><b>Linear and Multiple Regression Models for Agricultural Prediction and Forecasting</b><br>ICAR Winter School on “Applications of Artificial Intelligence & Machine Learning in Agricultural Research” (AIMLAR) · Dept. of Agricultural Statistics, AM & CS, College of Agriculture, UAS Bangalore · Day 4 · Saturday, 5 December 2026</p>
 <p>Resource persons: <b>Dr. Kiran Kumar R Patil</b>, Assistant Professor, Agricultural Economics, Keladi Shivappa Nayaka University of Agricultural and Horticultural Sciences (KSNUAHS), Shivamogga · <b>Ms. Meghana</b>, Economist, KSNUAHS, Shivamogga</p>
 <p class="small">Source code, notebooks and data: <a href="https://github.com/AvinashGopa/aimlar-regression-models">github.com/AvinashGopa/aimlar-regression-models</a> · R runs in the browser through webR, Python through Pyodide.</p>
+<p class="madeby"><a href="https://www.aviqlabs.com" target="_blank" rel="noopener"><img src="assets/avyagraha_logo_blue.png" alt="Avyagraha"></a>
+<span>Web pages, notebooks, graphics and quiz prepared by <b>Avyagraha Research and Analytics LLP</b> · <a href="https://www.aviqlabs.com" target="_blank" rel="noopener">www.aviqlabs.com</a></span></p>
 </div></footer>
 </main></body></html>

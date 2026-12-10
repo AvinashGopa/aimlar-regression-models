@@ -120,6 +120,25 @@ figure{margin:6px 0;text-align:center}figure img{max-width:100%;height:auto}
 .flow div b{display:block;color:var(--deep)}
 footer{background:var(--cream);border-top:4px solid var(--gold);margin-top:40px;padding:18px 0 8px;font-size:14px;color:var(--grey)}
 footer .logos{margin-bottom:6px}footer p.small{font-size:12.5px}
+footer p.madeby{display:flex;align-items:center;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid #e3dcc6}
+footer p.madeby img{height:46px;width:auto;display:block}
+.hero-credit{display:flex;align-items:center;gap:12px;margin:12px 0 4px;font-size:13.5px;line-height:1.35;color:#E8EFEC}
+.hero-credit img{height:52px;width:auto}
+.story-widget{border:1.5px solid var(--deep);border-radius:8px;background:#fff;padding:14px 16px;margin:14px 0 18px}
+.story-widget .sw-head{font-weight:700;color:var(--deep);margin-bottom:8px}
+.story-widget .sw-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px}
+.story-widget input[type=range]{width:min(420px,70%);accent-color:var(--deep)}
+.story-widget svg{width:100%;height:auto;display:block;margin-top:6px;touch-action:none;user-select:none}
+.story-widget .sw-read,.story-widget .sw-eq{font-size:15px;line-height:1.5;margin-top:6px}
+.story-widget .sw-eq{min-height:3em}
+.story-widget .sw-controls{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:14px;margin-bottom:6px}
+.story-widget .sw-grp{display:inline-flex;gap:6px;align-items:center}
+.story-widget button{font:inherit;font-size:13.5px;padding:5px 10px;border:1px solid #9AA5A0;background:#fff;border-radius:5px;cursor:pointer}
+.story-widget button.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.story-widget .sw-tag{font-size:13px;color:#7A5E0A;background:#FBF4DF;padding:1px 6px;border-radius:4px}
+.story-widget .sw-small{font-size:13px;color:var(--grey)}
+.story-widget .sw-note{font-size:13px;color:var(--grey);margin-top:4px}
+.story-widget .sw-pt{cursor:grab}
 @media (max-width:900px){nav#side{display:none}main{margin-left:0}.wrap{padding:0 16px 30px}#eng-bar{padding:6px 12px}.pgrid,.glance{grid-template-columns:1fr}.hero-top{flex-direction:column;align-items:flex-start}.logos.md{flex-direction:row}header.hero h1{font-size:27px}}
 '''
 
@@ -174,6 +193,7 @@ REFERENCES = '''
 <li>Agresti, A. <i>Categorical Data Analysis</i> and <i>Analysis of Ordinal Categorical Data</i>. Wiley.</li>
 <li>Long, J. S. (1997). <i>Regression Models for Categorical and Limited Dependent Variables</i>. Sage.</li>
 <li>Hosmer, D. W., Lemeshow, S. &amp; Sturdivant, R. X. (2013). <i>Applied Logistic Regression</i>, 3rd ed. Wiley (Hosmer–Lemeshow test, influence diagnostics, model building).</li>
+<li>Galton, F. (1886). Regression towards mediocrity in hereditary stature. <i>Journal of the Anthropological Institute of Great Britain and Ireland</i> 15: 246–263 (family heights, Prologue; data via the R package HistData, Friendly).</li>
 <li>Bliss, C. I. (1935). The calculation of the dosage-mortality curve. <i>Annals of Applied Biology</i> 22: 134–167 (beetle bioassay data, Part E).</li>
 <li>Finney, D. J. (1971). <i>Probit Analysis</i>, 3rd ed. Cambridge University Press (LD50 and fiducial limits).</li>
 <li>Cinar, I. &amp; Koklu, M. (2019). Classification of rice varieties using artificial intelligence methods. <i>International Journal of Intelligent Systems and Applications in Engineering</i> 7(3): 188–194, doi:10.18201/ijisae.2019355381 (rice data, Part E; UCI Machine Learning Repository, CC BY 4.0).</li>

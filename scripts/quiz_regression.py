@@ -36,6 +36,39 @@ def Q(q, options, answer, explain, level="concept"):
 P = "practical"
 
 SETS = {
+    "pS": ("Prologue · The story of regression", "partS.html", [
+        Q("Why did Francis Galton call his finding 'regression'?",
+          ["Heights of children went back (regressed) towards the population average",
+           "Children's heights decreased in every generation",
+           "He fitted the line backwards, from Y to X",
+           "The Latin word means 'straight line'"], 0,
+          "Latin regressus means 'a going back'. Galton saw that children of very tall or very short parents were, on average, closer to the population mean than their parents: regression towards the mean (he wrote 'mediocrity')."),
+        Q(f"In Galton's data the slope of child height on mid-parent height is {v('S_b1')}. A mid-parent is 3 inches above the average. What is the predicted child height?",
+          ["About 3 inches above the children's average", "About 2 inches above the children's average",
+           "Exactly at the children's average", "About 3 inches below the children's average"], 1,
+          f"3 × {v('S_b1')} ≈ {3 * F['S_b1']:.1f} in. A slope below 1 means the child keeps only about two-thirds of the parents' distance from the mean.", P),
+        Q("The 10 highest-yielding entries of this year's variety trial are tested again next season. Without any real change, what do you expect?",
+          ["They yield exactly as much above the mean as this year", "Their lead over the trial mean shrinks, on average",
+           "They become the lowest-yielding entries", "Their yields become more variable"], 1,
+          "Part of a first-season lead is plot-to-plot luck, which is not repeated. Selected extremes are followed, on average, by values closer to the mean: regression to the mean."),
+        Q("Farms with the worst pest damage this year are given a new treatment, and next year their damage is lower. What is needed before giving the treatment the credit?",
+          ["Nothing: the drop proves the treatment works", "A larger dose next time",
+           "A comparable control group of badly damaged farms that were not treated", "A log transformation of the damage scores"], 2,
+          "Farms chosen because they were extreme this year would tend to improve anyway (regression to the mean). Only an untreated control group selected the same way separates the treatment effect from that drift."),
+        Q(f"Galton's data: the slope of parent on child is only {v('S_rev_b1')}, so the tallest children had parents closer to the mean. What does this show?",
+          ["Children influence their parents' height", "The data contain errors",
+           "Regression to the mean comes from imperfect correlation and chance, not from a one-way biological force",
+           "Only fathers' heights matter"], 2,
+          f"Regression to the mean appears in both directions whenever r < 1 (here r = {v('S_r')}). It is a statistical property, not a pull acting from parent to child.", P),
+        Q(f"The fertilizer table gives Ŷ = {v('S_f_b0', 1)} + {v('S_f_b1', 2)} X. What yield does it predict at 70 kg/ha?",
+          [f"{F['S_f_b1'] * 70:.1f} q/ha", f"{F['S_f_pred70']:.1f} q/ha", f"{F['S_f_b0'] + 70:.1f} q/ha", f"{F['S_f_b0'] * 70 * F['S_f_b1']:.1f} q/ha"], 1,
+          f"Ŷ = {v('S_f_b0', 1)} + {v('S_f_b1', 2)} × 70 = {v('S_f_pred70', 1)} q/ha. Each extra kg/ha adds {v('S_f_b1', 2)} q/ha.", P),
+        Q(f"Forcing the fertilizer line through the origin raises the slope from {v('S_f_b1', 2)} to {v('S_f0_b1')}. Why is that model wrong here?",
+          ["It assumes no fertilizer gives no yield, but the soil supplies nutrients",
+           "A slope can never be larger than 0.4", "Lines through the origin cannot be fitted by least squares",
+           "It always has a lower R² than any other model"], 0,
+          f"Dropping the intercept forces Ŷ = 0 at X = 0, which is false; the error sum of squares rises from {v('S_f_sse', 1)} to {v('S_f0_sse', 1)}. Keep the intercept unless theory demands a line through (0, 0).", P),
+    ]),
     "p0A": ("Parts 0 and A · Normality and simple regression", "part0.html", [
         Q("A normality test returns p = 0.40. What is the correct conclusion?",
           ["The data are proven to be normal", "There is no evidence against normality at the 5% level",
@@ -257,7 +290,7 @@ def build(HEAD, SITE_CSS, FOOT, nav_html, logos, people_html):
 <div class="hero-top">{logos("lg")}<div>
 <div class="kicker">{TOPIC}</div>
 <h1>Quiz: regression models, tests and assumptions</h1>
-<p>{total} multiple-choice questions across Parts 0 to E: {total - n_prac} on concepts and {n_prac} on the actual results of the practicals.
+<p>{total} multiple-choice questions across the Prologue and Parts 0 to E: {total - n_prac} on concepts and {n_prac} on the actual results of the practicals.
 Choose an answer to see at once whether it is right and why. Answers are saved only in this browser.</p>
 <p class="prog">{PROGRAMME} · {SESSION}</p></div></div>
 <div class="people">{people_html()}</div>

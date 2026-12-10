@@ -1,5 +1,95 @@
 window.QUIZ = {
  "sets": {
+  "pS": {
+   "title": "Prologue · The story of regression",
+   "page": "partS.html",
+   "questions": [
+    {
+     "q": "Why did Francis Galton call his finding 'regression'?",
+     "options": [
+      "Heights of children went back (regressed) towards the population average",
+      "Children's heights decreased in every generation",
+      "He fitted the line backwards, from Y to X",
+      "The Latin word means 'straight line'"
+     ],
+     "answer": 0,
+     "explain": "Latin regressus means 'a going back'. Galton saw that children of very tall or very short parents were, on average, closer to the population mean than their parents: regression towards the mean (he wrote 'mediocrity').",
+     "level": "concept"
+    },
+    {
+     "q": "In Galton's data the slope of child height on mid-parent height is 0.646. A mid-parent is 3 inches above the average. What is the predicted child height?",
+     "options": [
+      "About 3 inches above the children's average",
+      "About 2 inches above the children's average",
+      "Exactly at the children's average",
+      "About 3 inches below the children's average"
+     ],
+     "answer": 1,
+     "explain": "3 × 0.646 ≈ 1.9 in. A slope below 1 means the child keeps only about two-thirds of the parents' distance from the mean.",
+     "level": "practical"
+    },
+    {
+     "q": "The 10 highest-yielding entries of this year's variety trial are tested again next season. Without any real change, what do you expect?",
+     "options": [
+      "They yield exactly as much above the mean as this year",
+      "Their lead over the trial mean shrinks, on average",
+      "They become the lowest-yielding entries",
+      "Their yields become more variable"
+     ],
+     "answer": 1,
+     "explain": "Part of a first-season lead is plot-to-plot luck, which is not repeated. Selected extremes are followed, on average, by values closer to the mean: regression to the mean.",
+     "level": "concept"
+    },
+    {
+     "q": "Farms with the worst pest damage this year are given a new treatment, and next year their damage is lower. What is needed before giving the treatment the credit?",
+     "options": [
+      "Nothing: the drop proves the treatment works",
+      "A larger dose next time",
+      "A comparable control group of badly damaged farms that were not treated",
+      "A log transformation of the damage scores"
+     ],
+     "answer": 2,
+     "explain": "Farms chosen because they were extreme this year would tend to improve anyway (regression to the mean). Only an untreated control group selected the same way separates the treatment effect from that drift.",
+     "level": "concept"
+    },
+    {
+     "q": "Galton's data: the slope of parent on child is only 0.326, so the tallest children had parents closer to the mean. What does this show?",
+     "options": [
+      "Children influence their parents' height",
+      "The data contain errors",
+      "Regression to the mean comes from imperfect correlation and chance, not from a one-way biological force",
+      "Only fathers' heights matter"
+     ],
+     "answer": 2,
+     "explain": "Regression to the mean appears in both directions whenever r < 1 (here r = 0.459). It is a statistical property, not a pull acting from parent to child.",
+     "level": "practical"
+    },
+    {
+     "q": "The fertilizer table gives Ŷ = 11.4 + 0.34 X. What yield does it predict at 70 kg/ha?",
+     "options": [
+      "23.8 q/ha",
+      "35.2 q/ha",
+      "81.4 q/ha",
+      "271.3 q/ha"
+     ],
+     "answer": 1,
+     "explain": "Ŷ = 11.4 + 0.34 × 70 = 35.2 q/ha. Each extra kg/ha adds 0.34 q/ha.",
+     "level": "practical"
+    },
+    {
+     "q": "Forcing the fertilizer line through the origin raises the slope from 0.34 to 0.495. Why is that model wrong here?",
+     "options": [
+      "It assumes no fertilizer gives no yield, but the soil supplies nutrients",
+      "A slope can never be larger than 0.4",
+      "Lines through the origin cannot be fitted by least squares",
+      "It always has a lower R² than any other model"
+     ],
+     "answer": 0,
+     "explain": "Dropping the intercept forces Ŷ = 0 at X = 0, which is false; the error sum of squares rises from 0.4 to 118.5. Keep the intercept unless theory demands a line through (0, 0).",
+     "level": "practical"
+    }
+   ]
+  },
   "p0A": {
    "title": "Parts 0 and A · Normality and simple regression",
    "page": "part0.html",
